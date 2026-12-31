@@ -326,17 +326,17 @@ setInterval(()=>{if(!busy)render();},1000);
 applyMode();render();
 </script>
 <!-- ================================================== -->
-<!-- GANUQUEST - SISTEM PET FULL V2                     -->
-<!-- Cari: PET-V2                                       -->
+<!-- GANUQUEST - PET SAJA FULL V3                       -->
+<!-- Cari: PET-V3                                       -->
 <!-- ================================================== -->
 <style>
-#petBtn{position:fixed;right:16px;bottom:96px;width:56px;height:56px;border-radius:50%;border:3px solid #fbbf24;background:#1e293b;font-size:28px;z-index:9998;display:none;cursor:pointer}
-#petFloat{position:fixed;right:22px;bottom:165px;font-size:44px;z-index:9997;display:none;cursor:pointer;animation:petFloat 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+#petBtn{position:fixed;right:16px;bottom:110px;width:58px;height:58px;border-radius:50%;border:3px solid #fbbf24;background:#1e293b;font-size:30px;z-index:9998;display:none;cursor:pointer}
+#petFloat{position:fixed;right:20px;bottom:180px;font-size:46px;z-index:9997;display:none;cursor:pointer;animation:petFloat 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
 @keyframes petFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 #petBox{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:none;align-items:center;justify-content:center}
 .petCard{background:#1e293b;color:#fff;border:3px solid #fbbf24;border-radius:18px;padding:20px;width:88%;max-width:360px;text-align:center;font-family:sans-serif}
 .petChoice{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:12px;border-radius:14px;border:2px solid #475569;background:#0f172a;color:#fff;font-size:16px;cursor:pointer;text-align:left}
-.petChoice span{font-size:42px}
+.petChoice span{font-size:44px}
 .petBtn2{background:#f59e0b;color:#000;border:0;border-radius:12px;padding:12px 18px;font-weight:bold;margin:6px;cursor:pointer}
 </style>
 
@@ -345,46 +345,51 @@ applyMode();render();
 <div id="petBox"></div>
 
 <script>
-// ===== PET-V2 : DATA PET =====
+// ===== PET-V3 : DATA =====
 const PET_LIST=[
- {id:'penyu',icon:'🐢',name:'Penyu Ganu',atk:5,desc:'Setia, comel, mascot GanuQuest'},
- {id:'naga',icon:'🐉',name:'Naga Kecil',atk:8,desc:'ATK paling tinggi untuk mula'},
- {id:'serigala',icon:'🐺',name:'Serigala',atk:6,desc:'Seimbang, laju serang'}
+ {id:'penyu',icon:'🐢',name:'Penyu Ganu',atk:50,desc:'Setia, mascot GanuQuest'},
+ {id:'naga',icon:'🐉',name:'Naga Kecil',atk:80,desc:'ATK paling tinggi'},
+ {id:'serigala',icon:'🐺',name:'Serigala',atk:65,desc:'Seimbang & laju'}
 ];
 let myPet=JSON.parse(localStorage.getItem('ganuPet')||'null');
 
 function savePet(){localStorage.setItem('ganuPet',JSON.stringify(myPet))}
 function petData(){return PET_LIST.find(p=>myPet&&p.id===myPet.id)}
-function petAtkBonus(){const p=petData();return p?p.atk+(myPet.level-1)*2:0}
+function petAtkBonus(){const p=petData();return p?p.atk+(myPet.level-1)*20:0}
 
-// ===== PET-V2 : PAPARAN =====
+// ===== PET-V3 : PAPARAN =====
 function renderPet(){
- const f=document.getElementById('petFloat');
- if(myPet){f.textContent=petData().icon;f.title=petData().name+' Lv'+myPet.level}
+ if(myPet)document.getElementById('petFloat').textContent=petData().icon;
 }
 function openPet(){
  const box=document.getElementById('petBox');
  box.style.display='flex';
  if(!myPet){
   box.innerHTML=`<div class="petCard">
-   <h2>🐾 Pilih Pet Pertama</h2><p>Pet ni akan ikut awak & tambah ATK</p>
-   ${PET_LIST.map(p=>`<button class="petChoice" onclick="choosePet('${p.id}')">
-     <span>${p.icon}</span><div><b>${p.name}</b><br><small>${p.desc}<br>⚔️ ATK +${p.atk}</small></div>
-   </button>`).join('')}
-   <button class="petBtn2" onclick="closePet()">Tutup</button></div>`;
+   <h2>🐾 Pilih Pet Pertama</h2>
+   <p>Pet akan ikut awak & tambah ATK</p>
+   ${PET_LIST.map(p=>`
+    <button class="petChoice" onclick="choosePet('${p.id}')">
+     <span>${p.icon}</span>
+     <div><b>${p.name}</b><br><small>${p.desc}<br>⚔️ ATK +${p.atk}</small></div>
+    </button>`).join('')}
+   <button class="petBtn2" onclick="closePet()">Tutup</button>
+  </div>`;
  }else{
   const p=petData();
   box.innerHTML=`<div class="petCard">
-   <div style="font-size:72px">${p.icon}</div>
+   <div style="font-size:76px">${p.icon}</div>
    <h2>${p.name} Lv${myPet.level}</h2>
    <p>⚔️ Bonus ATK: +${petAtkBonus()}<br>⭐ EXP: ${myPet.exp}/100</p>
    <button class="petBtn2" onclick="feedPet()">🍖 Bagi Makan (50 Gold)</button><br>
-   <button class="petBtn2" onclick="closePet()">Tutup</button></div>`;
+   <button class="petBtn2" onclick="closePet()">Tutup</button>
+  </div>`;
  }
 }
 function closePet(){document.getElementById('petBox').style.display='none'}
 function choosePet(id){
- myPet={id:id,level:1,exp:0};savePet();renderPet();openPet();
+ myPet={id:id,level:1,exp:0};
+ savePet();renderPet();openPet();
  alert('Tahniah! Awak dapat '+petData().name+' 🎉');
 }
 function feedPet(){
@@ -393,22 +398,30 @@ function feedPet(){
   S.gold-=50;
  }
  myPet.exp+=25;
- if(myPet.exp>=100){myPet.exp-=100;myPet.level++;alert(petData().name+' naik Lv'+myPet.level+'! 🎉')}
+ if(myPet.exp>=100){
+  myPet.exp-=100;myPet.level++;
+  alert(petData().name+' naik Lv'+myPet.level+'! 🎉');
+ }
  savePet();renderPet();openPet();
  if(typeof render==='function')render();
  if(typeof save==='function')save();
 }
 
-// ===== PET-V2 : SEMBUNYI SEBELUM LOGIN =====
+// ===== PET-V3 : KELUAR LEPAS LOGIN SAJA =====
 setInterval(()=>{
- const dahLogin=!!(window.S && S.name);
+ const teks=document.body.innerText||'';
+ const dahLogin =
+   teks.includes('RANKING LEVEL') ||
+   teks.includes('Keluar') ||
+   !!(window.S && (S.name||S.username||S.playerName||S.level>0));
+
  document.getElementById('petBtn').style.display=dahLogin?'block':'none';
  document.getElementById('petFloat').style.display=(dahLogin&&myPet)?'block':'none';
  if(!dahLogin)closePet();
  if(dahLogin)renderPet();
 },500);
 </script>
-<!-- ================= TAMAT PET-V2 ================= -->
+<!-- ================= TAMAT PET-V3 ================= -->
 <!-- ===== GANUQUEST v1.9 - PART 4/4 FINAL - GUNA URL ASIA ===== -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
