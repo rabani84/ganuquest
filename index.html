@@ -325,11 +325,11 @@ setInterval(()=>{if(document.getElementById('app').style.display==='block'&&!bus
 setInterval(()=>{if(!busy)render();},1000);
 applyMode();render();
 </script>
-<!-- ===== GANUQUEST v1.9 + ITEM BARU - PART 4/4 FULL - FINAL ===== -->
+<!-- ===== GANUQUEST v1.9 - PART 4/4 FINAL - GUNA URL ASIA ===== -->
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getDatabase,ref,set,get,query,orderByChild,limitToLast} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const firebaseConfig={apiKey:"AIzaSyC-ZV5Gp3ZbV-5QyG2UqL0N7cGf6LQ5n8U",authDomain:"ganuquestv1.firebaseapp.com",databaseURL:"https://ganuquestv1-default-rtdb.firebaseio.com",projectId:"ganuquestv1",storageBucket:"ganuquestv1.appspot.com",messagingSenderId:"112233445566",appId:"1:112233445566:web:1234567890abcdef"};
+const firebaseConfig={apiKey:"AIzaSyC-ZV5Gp3ZbV-5QyG2UqL0N7cGf6LQ5n8U",authDomain:"ganuquest-ce90a.firebaseapp.com",databaseURL:"https://ganuquest-ce90a-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"ganuquest-ce90a",storageBucket:"ganuquest-ce90a.appspot.com",messagingSenderId:"112233445566",appId:"1:112233445566:web:1234567890abcdef"};
 const app=initializeApp(firebaseConfig);
 const db=getDatabase(app);
 function hashPass(p){let h=0;for(let i=0;i<p.length;i++){h=(h*31+p.charCodeAt(i))|0;}return 'h'+Math.abs(h);}
@@ -422,4 +422,4 @@ window.save=function(){_origSave();firebaseSave();};
 setInterval(()=>{firebaseSave();},15000);
 </script>
 </body></html>
-<!-- ===== SIAP FULL 4/4 FINAL ===== -->
+<!-- ===== SIAP FULL 4/4 FINAL ASIA ===== -->
