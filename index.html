@@ -199,7 +199,7 @@ let weapons=[
 ];
 let jobs=[{name:'Potong Kayu',time:30,rm:120,xp:8,energy:5,emoji:'🪓'},{name:'Tangkap Ikan',time:45,rm:160,xp:10,energy:7,emoji:'🎣'},{name:'Kumpul Herba',time:60,rm:200,xp:12,energy:8,emoji:'🌿'},{name:'Hantar Barang Kampung',time:90,rm:300,xp:15,energy:10,emoji:'🛵'}];
 let missions=[{name:'Misi 1: Latihan Kampung',level:1,sec:60,energy:8,xp:100,rm:200,emoji:'🎯',rewardText:'100 XP + RM 200 + 🪵 Kayu x2',give:{kayu:2}},{name:'Misi 2: Buru Hantu Raya',level:5,sec:90,energy:10,xp:300,rm:500,emoji:'👻',rewardText:'300 XP + RM 500 + 🪨 Batu x2 + 🪵 Kayu x1',give:{batu:2,kayu:1}},{name:'Misi 3: Buru Naga Kecik',level:10,sec:120,energy:12,xp:800,rm:1000,emoji:'🐲',rewardText:'800 XP + RM 1000 + 🐲 Kulit x2 + 🪨 Batu x1',give:{kulit:2,batu:1}},{name:'Misi 4: Lawan Jin Api',level:20,sec:150,energy:15,xp:1500,rm:2000,emoji:'🔥',rewardText:'1500 XP + RM 2000 + 🥫 Timah x2 + 🐲 Kulit x1',give:{timah:2,kulit:1}},{name:'Misi 5: Raja Jin Terakhir',level:30,sec:180,energy:20,xp:3000,rm:3000,emoji:'👑',rewardText:'3000 XP + RM 3000 + 🥇 Emas x2 + 🥫 Timah x1',give:{emas:2,timah:1}}];
-let dungeons=[{place:'Hutan Gelap',monster:'Hantu Raya',sec:60,energy:10,win:200,xp:15,emoji:'🌲',mAtk:12,mDef:10,mHp:120,crystal:'blue',crystalAmt:1,mat:'kayu',matAmt:1},{place:'Gua Gelap',monster:'Naga Kecik',sec:90,energy:12,win:300,xp:20,emoji:'🕳️',mAtk:18,mDef:20,mHp:180,crystal:'green',crystalAmt:1,mat:'batu',matAmt:1},{place:'Pantai Hantu',monster:'Duyung Jahat',sec:120,energy:15,win:400,xp:25,emoji:'🏖️',mAtk:22,mDef:25,mHp:240,crystal:'blue',crystalAmt:2,mat:'kulit',matAmt:1},{place:'Gunung Berapi',monster:'Jin Api',sec:150,energy:18,win:550,xp:35,emoji:'⛰️',mAtk:30,mDef:35,mHp:320,crystal:'red',crystalAmt:2,mat:'timah',matAmt:1},{place:'Istana Lama',monster:'Raja Jin',sec:180,energy:22,win:800,xp:50,emoji:'🏯',mAtk:40,mDef:45,mHp:450,crystal:'red',crystalAmt:3,mat:'emas',matAmt:1}];
+let dungeons=[{place:'Hutan Gelap',monster:'Hantu Raya',sec:60,energy:10,win:2000,xp:50,emoji:'🌲',mAtk:35,mDef:60,mHp:8000,crystal:'blue',crystalAmt:20,mat:'kayu',matAmt:20},{place:'Gua Gelap',monster:'Naga Kecik',sec:90,energy:12,win:4000,xp:80,emoji:'🕳️',mAtk:50,mDef:120,mHp:15000,crystal:'green',crystalAmt:20,mat:'batu',matAmt:20},{place:'Pantai Hantu',monster:'Duyung Jahat',sec:120,energy:15,win:7000,xp:120,emoji:'🏖️',mAtk:70,mDef:180,mHp:25000,crystal:'blue',crystalAmt:20,mat:'kulit',matAmt:20},{place:'Gunung Berapi',monster:'Jin Api',sec:150,energy:18,win:12000,xp:180,emoji:'⛰️',mAtk:95,mDef:240,mHp:40000,crystal:'red',crystalAmt:20,mat:'timah',matAmt:20},{place:'Istana Lama',monster:'Raja Jin',sec:180,energy:22,win:20000,xp:300,emoji:'🏯',mAtk:125,mDef:300,mHp:60000,crystal:'red',crystalAmt:20,mat:'emas',matAmt:20}];
 let legends=[{id:'PedangLegend',name:'Pedang Legend Ganu',emoji:'⚔️👑',need:{kayu:5,batu:3,timah:2,emas:1},crystal:'red',crystalAmt:5,desc:'Attack +50 • Glowing Emas'},{id:'ArmorLegend',name:'Armor Legend Ganu',emoji:'🛡️👑',need:{kulit:5,batu:3,timah:2,emas:1},crystal:'green',crystalAmt:5,desc:'Defense +50 • HP +100 • Glowing Emas'}];
 let jobEnd=0,jobInterval=null,busy=false,busyType='',dunEnd=0,dunInt=null,curDun=null,curDunIdx=-1,monHp=0,monMaxHp=0,reviveCount=0,misiEnd=0,misiInt=null,curMisiIdx=-1,audioCtx=null;
 function ensureAudio(){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();}
@@ -310,7 +310,8 @@ function dunTick(d){let left=Math.max(0,dunEnd-Date.now());document.getElementBy
 function showRevive(){playDead();let c=reviveCount===0?150:300;document.getElementById('reviveInfo').innerHTML='Revive '+(reviveCount+1)+'/2 • '+fmt(c)+' atau 1 Crystal Biru';document.getElementById('reviveModal').classList.add('open');}
 function doRevive(mode){let c=reviveCount===0?150:300;if(mode==='money'){if(S.money<c){toast('Duit tak cukup!');return;}S.money-=c;}else{if(S.crystals.blue<=0){toast('Takde crystal!');return;}S.crystals.blue--;}reviveCount++;S.hp=Math.floor(totalHpMax()*.5);S.def=Math.floor(totalDefMax()*.5);document.getElementById('reviveModal').classList.remove('open');playRevive();clearInterval(dunInt);dunInt=setInterval(()=>{if(S.hp<=0&&reviveCount>=2){clearInterval(dunInt);finishDungeon(false);return;}dunTick(curDun);},1000);save();}
 function giveUp(){document.getElementById('reviveModal').classList.remove('open');busy=false;busyType='';S.dunCooldown[curDunIdx]=Date.now()+120000;document.getElementById('dunBanner').style.display='none';S.hp=Math.max(1,totalHpMax()*.3);save();}
-function finishDungeon(win){clearInterval(dunInt);busy=false;busyType='';document.getElementById('dunBanner').style.display='none';let d=curDun;S.dunCooldown[curDunIdx]=Date.now()+120000;curDunIdx=-1;if(win){S.money+=d.win;S.xp+=d.xp;S.win++;S.dunCount++;S.crystals[d.crystal]+=d.crystalAmt;S.materials[d.mat]+=d.matAmt;playMoney();toast('🏆 MENANG! +'+fmt(d.win));}else{S.money=Math.max(0,S.money-Math.floor(d.win/4));S.hp=Math.max(1,totalHpMax()*.3);S.crystals[d.crystal]++;toast('😭 KALAH!');}setTimeout(()=>{S.def=totalDefMax();save();},2000);save();}
+function finishDungeon(win){clearInterval(dunInt);busy=false;busyType='';document.getElementById('dunBanner').style.display='none';let d=curDun;S.dunCooldown[curDunIdx]=Date.now()+120000;curDunIdx=-1;if(win){S.money+=d.win;S.xp+=d.xp;S.win++;S.dunCount++;S.crystals.blue+=20;S.crystals.green+=20;S.crystals.red+=20;
+S.materials.kayu+=20;S.materials.batu+=20;S.materials.kulit+=20;S.materials.timah+=20;S.materials.emas+=20;playMoney();toast('🏆 MENANG! +'+fmt(d.win)+' +20 SEMUA CRYSTAL +20 SEMUA MATERIAL!');}else{S.money=Math.max(0,S.money-Math.floor(d.win/4));S.hp=Math.max(1,totalHpMax()*.3);S.crystals[d.crystal]++;toast('😭 KALAH!');}setTimeout(()=>{S.def=totalDefMax();save();},2000);save();}
 function show(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('pg-'+p).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');window.scrollTo(0,0);if(p==='home')loadRanking();}
 function login(){toast('Firebase loading...');}
 function guest(){S.user='Tetamu';document.getElementById('loginPage').style.display='none';showLoading();let el=document.getElementById('rankList');if(el)el.innerHTML='<p style="font-size:13px;color:#fde68a">🔒 Login akaun untuk tengok / masuk Ranking. Tetamu tak masuk.</p>';}
@@ -325,103 +326,6 @@ setInterval(()=>{if(document.getElementById('app').style.display==='block'&&!bus
 setInterval(()=>{if(!busy)render();},1000);
 applyMode();render();
 </script>
-<!-- ================================================== -->
-<!-- GANUQUEST - PET SAJA FULL V3                       -->
-<!-- Cari: PET-V3                                       -->
-<!-- ================================================== -->
-<style>
-#petBtn{position:fixed;right:16px;bottom:110px;width:58px;height:58px;border-radius:50%;border:3px solid #fbbf24;background:#1e293b;font-size:30px;z-index:9998;display:none;cursor:pointer}
-#petFloat{position:fixed;right:20px;bottom:180px;font-size:46px;z-index:9997;display:none;cursor:pointer;animation:petFloat 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
-@keyframes petFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-#petBox{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:none;align-items:center;justify-content:center}
-.petCard{background:#1e293b;color:#fff;border:3px solid #fbbf24;border-radius:18px;padding:20px;width:88%;max-width:360px;text-align:center;font-family:sans-serif}
-.petChoice{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:12px;border-radius:14px;border:2px solid #475569;background:#0f172a;color:#fff;font-size:16px;cursor:pointer;text-align:left}
-.petChoice span{font-size:44px}
-.petBtn2{background:#f59e0b;color:#000;border:0;border-radius:12px;padding:12px 18px;font-weight:bold;margin:6px;cursor:pointer}
-</style>
-
-<button id="petBtn" onclick="openPet()">🐾</button>
-<div id="petFloat" onclick="openPet()"></div>
-<div id="petBox"></div>
-
-<script>
-// ===== PET-V3 : DATA =====
-const PET_LIST=[
- {id:'penyu',icon:'🐢',name:'Penyu Ganu',atk:50,desc:'Setia, mascot GanuQuest'},
- {id:'naga',icon:'🐉',name:'Naga Kecil',atk:80,desc:'ATK paling tinggi'},
- {id:'serigala',icon:'🐺',name:'Serigala',atk:65,desc:'Seimbang & laju'}
-];
-let myPet=JSON.parse(localStorage.getItem('ganuPet')||'null');
-
-function savePet(){localStorage.setItem('ganuPet',JSON.stringify(myPet))}
-function petData(){return PET_LIST.find(p=>myPet&&p.id===myPet.id)}
-function petAtkBonus(){const p=petData();return p?p.atk+(myPet.level-1)*20:0}
-
-// ===== PET-V3 : PAPARAN =====
-function renderPet(){
- if(myPet)document.getElementById('petFloat').textContent=petData().icon;
-}
-function openPet(){
- const box=document.getElementById('petBox');
- box.style.display='flex';
- if(!myPet){
-  box.innerHTML=`<div class="petCard">
-   <h2>🐾 Pilih Pet Pertama</h2>
-   <p>Pet akan ikut awak & tambah ATK</p>
-   ${PET_LIST.map(p=>`
-    <button class="petChoice" onclick="choosePet('${p.id}')">
-     <span>${p.icon}</span>
-     <div><b>${p.name}</b><br><small>${p.desc}<br>⚔️ ATK +${p.atk}</small></div>
-    </button>`).join('')}
-   <button class="petBtn2" onclick="closePet()">Tutup</button>
-  </div>`;
- }else{
-  const p=petData();
-  box.innerHTML=`<div class="petCard">
-   <div style="font-size:76px">${p.icon}</div>
-   <h2>${p.name} Lv${myPet.level}</h2>
-   <p>⚔️ Bonus ATK: +${petAtkBonus()}<br>⭐ EXP: ${myPet.exp}/100</p>
-   <button class="petBtn2" onclick="feedPet()">🍖 Bagi Makan (50 Gold)</button><br>
-   <button class="petBtn2" onclick="closePet()">Tutup</button>
-  </div>`;
- }
-}
-function closePet(){document.getElementById('petBox').style.display='none'}
-function choosePet(id){
- myPet={id:id,level:1,exp:0};
- savePet();renderPet();openPet();
- alert('Tahniah! Awak dapat '+petData().name+' 🎉');
-}
-function feedPet(){
- if(window.S && typeof S.gold==='number'){
-  if(S.gold<50)return alert('Gold tak cukup!');
-  S.gold-=50;
- }
- myPet.exp+=25;
- if(myPet.exp>=100){
-  myPet.exp-=100;myPet.level++;
-  alert(petData().name+' naik Lv'+myPet.level+'! 🎉');
- }
- savePet();renderPet();openPet();
- if(typeof render==='function')render();
- if(typeof save==='function')save();
-}
-
-// ===== PET-V3 : KELUAR LEPAS LOGIN SAJA =====
-setInterval(()=>{
- const teks=document.body.innerText||'';
- const dahLogin =
-   teks.includes('RANKING LEVEL') ||
-   teks.includes('Keluar') ||
-   !!(window.S && (S.name||S.username||S.playerName||S.level>0));
-
- document.getElementById('petBtn').style.display=dahLogin?'block':'none';
- document.getElementById('petFloat').style.display=(dahLogin&&myPet)?'block':'none';
- if(!dahLogin)closePet();
- if(dahLogin)renderPet();
-},500);
-</script>
-<!-- ================= TAMAT PET-V3 ================= -->
 <!-- ===== GANUQUEST v1.9 - PART 4/4 FINAL - GUNA URL ASIA ===== -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
