@@ -325,6 +325,94 @@ setInterval(()=>{if(document.getElementById('app').style.display==='block'&&!bus
 setInterval(()=>{if(!busy)render();},1000);
 applyMode();render();
 </script>
+<!-- ================================================== -->
+<!-- GANUQUEST - PART PET V1 - GERAK CSS                -->
+<!-- Cari: PET-V1                                       -->
+<!-- Isi: Pet terapung, pilih pet, bonus ATK, naik level -->
+<!-- ================================================== -->
+ <style>
+#petFloat{position:fixed;right:14px;bottom:92px;font-size:54px;z-index:999;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45));animation:petFloat 1.8s ease-in-out infinite;cursor:pointer}
+#petBtn{position:fixed;right:14px;bottom:24px;z-index:999;width:56px;height:56px;border-radius:50%;border:0;font-size:26px;background:#f59e0b}
+#petBox{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;display:none;align-items:center;justify-content:center}
+.pet-card{background:#1e293b;color:#fff;width:88%;max-width:360px;border-radius:18px;padding:18px;text-align:center}
+.pet-card button{width:100%;padding:12px;margin-top:8px;border:0;border-radius:12px;font-weight:bold}
+@keyframes petFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.pet-attack{animation:petAttack .45s ease!important}
+.pet-hurt{animation:petHurt .4s ease!important}
+@keyframes petAttack{50%{transform:translate(-45px,-18px) scale(1.2) rotate(-8deg)}}
+@keyframes petHurt{25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+</style>
+
+<div id="petFloat" onclick="openPet()"></div>
+<button id="petBtn" onclick="openPet()">🐾</button>
+<div id="petBox"><div class="pet-card" id="petCard"></div></div>
+
+<script>
+const PET_TYPES={
+ penyu:{name:'Penyu Ganu',icon:['🐢','🐢','🦖'],baseAtk:5},
+ naga:{name:'Naga Kecil',icon:['🐲','🐉','🐉'],baseAtk:8},
+ serigala:{name:'Serigala',icon:['🐺','🐺','🦁'],baseAtk:7}
+};
+function petData(){
+ if(!S.pets)S.pets=[];
+ if(S.activePet===undefined)S.activePet=-1;
+}
+function activePet(){petData();return S.pets[S.activePet]||null}
+function petIcon(p){const t=PET_TYPES[p.type];return t.icon[p.level>=30?2:p.level>=10?1:0]}
+function petBonusAtk(){const p=activePet();return p?PET_TYPES[p.type].baseAtk+p.level*2:0}
+function renderPet(){
+ const p=activePet(),el=document.getElementById('petFloat');
+ el.textContent=p?petIcon(p):'';
+ el.title=p?PET_TYPES[p.type].name+' Lv '+p.level:'';
+}
+function petAttackAnim(){
+ const el=document.getElementById('petFloat');
+ if(!activePet())return;
+ el.classList.remove('pet-attack');void el.offsetWidth;el.classList.add('pet-attack');
+}
+function addPet(type){
+ petData();
+ S.pets.push({type:type,level:1,xp:0});
+ if(S.activePet<0)S.activePet=0;
+ save();renderPet();openPet();
+ toast('Dapat pet '+PET_TYPES[type].name+'!');
+}
+function petGainXp(n){
+ const p=activePet();if(!p)return;
+ p.xp+=n;
+ while(p.xp>=p.level*50){p.xp-=p.level*50;p.level++;toast('Pet naik Lv '+p.level+'! 🎉')}
+ save();renderPet();
+}
+function openPet(){
+ petData();
+ const box=document.getElementById('petBox'),card=document.getElementById('petCard');
+ box.style.display='flex';
+ if(!S.pets.length){
+  card.innerHTML=`<h3>🥚 Pilih Pet Pertama</h3><p>Pilih satu, free untuk mula.</p>
+  <button onclick="addPet('penyu')">🐢 Penyu Ganu - ATK +5</button>
+  <button onclick="addPet('naga')">🐲 Naga Kecil - ATK +8</button>
+  <button onclick="addPet('serigala')">🐺 Serigala - ATK +7</button>
+  <button onclick="closePet()">Tutup</button>`;
+  return;
+ }
+ card.innerHTML='<h3>🐾 Pet Saya</h3>'+S.pets.map((p,i)=>`
+  <div style="background:#334155;padding:12px;border-radius:12px;margin-top:8px">
+   <div style="font-size:42px">${petIcon(p)}</div>
+   <b>${PET_TYPES[p.type].name} Lv ${p.level}</b><br>
+   <small>XP ${p.xp}/${p.level*50} • Bonus ATK +${PET_TYPES[p.type].baseAtk+p.level*2}</small><br>
+   <button onclick="S.activePet=${i};save();renderPet();openPet()">${i===S.activePet?'✅ Pet Aktif':'Jadikan Aktif'}</button>
+  </div>`).join('')+'<button onclick="closePet()">Tutup</button>';
+}
+function closePet(){document.getElementById('petBox').style.display='none'}
+
+// Sambung bonus pet ke totalAtk asal kalau ada
+if(typeof totalAtk==='function'){
+ const totalAtkAsal=totalAtk;
+ totalAtk=function(){return totalAtkAsal()+petBonusAtk()};
+}
+setInterval(renderPet,1000);
+</script>
+<!-- ================= TAMAT PART PET V1 ================= -->
 <!-- ===== GANUQUEST v1.9 - PART 4/4 FINAL - GUNA URL ASIA ===== -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
