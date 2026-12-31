@@ -327,99 +327,25 @@ applyMode();render();
 </script>
 <!-- ===== GANUQUEST v1.9 - PART 4/4 FINAL - GUNA URL ASIA ===== -->
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getDatabase,ref,set,get,query,orderByChild,limitToLast} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const firebaseConfig={apiKey:"AIzaSyC-ZV5Gp3ZbV-5QyG2UqL0N7cGf6LQ5n8U",authDomain:"ganuquest-ce90a.firebaseapp.com",databaseURL:"https://ganuquest-ce90a-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"ganuquest-ce90a",storageBucket:"ganuquest-ce90a.appspot.com",messagingSenderId:"112233445566",appId:"1:112233445566:web:1234567890abcdef"};
-const app=initializeApp(firebaseConfig);
-const db=getDatabase(app);
-function hashPass(p){let h=0;for(let i=0;i<p.length;i++){h=(h*31+p.charCodeAt(i))|0;}return 'h'+Math.abs(h);}
-async function firebaseLogin(name,pass){
-  let key=name.toLowerCase().replace(/[^a-z0-9]/g,'_');
-  let snap=await get(ref(db,'players/'+key));
-  if(snap.exists()){
-    let d=snap.val();
-    if(d.password!==hashPass(pass)){toast('❌ Password salah untuk '+name);return false;}
-    S=d.data;
-    S.user=name;
-    if(!S.crystals)S.crystals={blue:0,green:0,red:0};
-    if(!S.materials)S.materials={kayu:0,batu:0,kulit:0,timah:0,emas:0};
-    if(!S.equipped)S.equipped={weapon:'',shield:'',helmet:'',armor:'',shoes:'',bag:'',ring:''};
-    if(!S.equipped.bag)S.equipped.bag='';
-    if(!S.equipped.ring)S.equipped.ring='';
-    if(!S.weaponLevels)S.weaponLevels={};
-    if(!S.items)S.items=[];
-    if(!S.misiCount)S.misiCount={};
-    if(!S.misiCooldown)S.misiCooldown={};
-    if(!S.dunCooldown)S.dunCooldown={};
-    if(!S.settings)S.settings={mode:'auto',sound:true};
-    localStorage.setItem('ganuQuestV11',JSON.stringify(S));
-    render();
-    toast('☁️ Save lama dijumpai! Selamat kembali '+name);
-    return true;
-  } else {
-    S.user=name;
-    toast('✨ Akaun baru '+name+'! Selamat datang!');
-    await firebaseSave();
-    return true;
-  }
-}
-async function firebaseSave(){
-  if(!S.user||S.user==='Tetamu')return;
-  let key=S.user.toLowerCase().replace(/[^a-z0-9]/g,'_');
-  let passInput=document.getElementById('uPass');
-  let passVal=(passInput&&passInput.value)?passInput.value:'123456';
-  try{
-    await set(ref(db,'players/'+key),{
-      name:S.user,
-      password:hashPass(passVal),
-      level:1+Math.floor(S.xp/100),
-      xp:S.xp,
-      money:S.money,
-      win:S.win,
-      avatar:S.char,
-      updated:Date.now(),
-      data:JSON.parse(JSON.stringify(S))
-    });
-  }catch(e){console.log('save error',e);}
-}
-window.firebaseSave=firebaseSave;
-window.firebaseLogin=firebaseLogin;
-window.login=async function(){
-  let name=document.getElementById('uName').value.trim();
-  let pass=document.getElementById('uPass').value.trim();
-  if(!name){toast('Isi nama dulu!');return;}
-  if(pass.length<6){toast('Password min 6 huruf!');return;}
-  document.getElementById('loginPage').style.display='none';
-  showLoading();
-  try{await firebaseLogin(name,pass);}catch(e){toast('Offline - main local dulu');}
-  setTimeout(()=>{let el=document.getElementById('rankList');if(el)loadRanking();},800);
-};
-window.loadRanking=async function(){
-  let el=document.getElementById('rankList');
-  if(!el)return;
-  if(S.user==='Tetamu'){el.innerHTML='<p style="font-size:13px;color:#fde68a">🔒 Login akaun untuk tengok / masuk Ranking. Tetamu tak masuk.</p>';return;}
-  el.innerHTML='<p style="font-size:13px;color:#e2e8f0">⏳ Loading ranking...</p>';
-  try{
-    let q=query(ref(db,'players'),orderByChild('level'),limitToLast(10));
-    let snap=await get(q);
-    let arr=[];
-    snap.forEach(c=>arr.push(c.val()));
-    arr.reverse();
-    if(!arr.length){el.innerHTML='<p>Belum ada pemain.</p>';return;}
-    let rank=arr.findIndex(p=>p.name===S.user);
-    el.innerHTML=arr.map((p,i)=>{
-      let medals=['🥇','🥈','🥉'];
-      let av=p.avatar==='female'?'https://i.imgur.com/RWoiCDr.png':'https://i.imgur.com/jDQw7MT.png';
-      return `<div class="rank-row ${p.name===S.user?'me':''}"><div class="medal">${medals[i]||(i+1)}</div><img src="${av}"><div class="rname"><b>${p.name}${p.name===S.user?' (Awak)':''}</b><span>🏆 Menang: ${p.win||0} • 💰 ${fmt(p.money||0)}</span></div><div class="rlvl"><b>Lv ${p.level||1}</b><span>${p.xp||0} XP</span></div></div>`;
-    }).join('')+(rank>=0?`<p style="font-size:12px;color:#00ff88;margin-top:8px">📍 Awak Ranking #${rank+1} • Level ${1+Math.floor(S.xp/100)}</p>`:'');
-  }catch(e){
-    console.log('RANKING ERROR',e);
-    el.innerHTML='<p style="font-size:13px;color:#ff8080;line-height:1.6">❌ Ranking gagal:<br>'+(e.message||e)+'</p>';
-  }
-};
-const _origSave=save;
-window.save=function(){_origSave();firebaseSave();};
-setInterval(()=>{firebaseSave();},15000);
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getDatabase,ref,set,get,query,orderByChild,limitToLast}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+const app=initializeApp({apiKey:"AIzaSyAd5SKPtsK4ktFE82aHkoDVxybLUYoZWYo",authDomain:"ganuquest-ce90a.firebaseapp.com",databaseURL:"https://ganuquest-ce90a-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"ganuquest-ce90a",storageBucket:"ganuquest-ce90a.firebasestorage.app",messagingSenderId:"425778406993",appId:"1:425778406993:web:39b3b0099203fada007a70"});
+const auth=getAuth(app),db=getDatabase(app);let uid=null,timer=null;const saveAsal=window.save;
+function rankData(){return{name:S.user,char:S.char||'male',level:1+Math.floor(S.xp/100),xp:S.xp,atk:totalAtk()}}
+window.save=function(){saveAsal();if(!uid)return;clearTimeout(timer);timer=setTimeout(()=>{set(ref(db,'players/'+uid),JSON.parse(JSON.stringify(S)));set(ref(db,'leaderboard/'+uid),rankData())},800)};
+window.loadRanking=async function(){const el=document.getElementById('rankList');if(!uid){el.innerHTML='🔒 Login untuk Ranking. Tetamu tak masuk.';return}
+try{await set(ref(db,'leaderboard/'+uid),rankData());const snap=await get(query(ref(db,'leaderboard'),orderByChild('xp'),limitToLast(10)));let list=[];snap.forEach(c=>list.push({id:c.key,...c.val()}));list.sort((a,b)=>b.xp-a.xp);
+el.innerHTML=list.map((p,i)=>`<div class="rank-row ${p.id===uid?'me':''}"><div>${['🥇','🥈','🥉'][i]||i+1+'.'}</div><img src="${p.char==='female'?'https://i.imgur.com/RWoiCDr.png':'https://i.imgur.com/jDQw7MT.png'}"><div class="rname"><b>${String(p.name).replace(/[<>&"]/g,'')}${p.id===uid?' (Awak)':''}</b><span>${p.xp} XP</span></div><div class="rlvl"><b>Lv ${p.level}</b><span>⚔️ ${p.atk}</span></div></div>`).join('')||'Belum ada player.'}
+catch(e){el.innerHTML='❌ Ranking tak boleh load.'}};
+function fresh(n){return{user:n,char:'',money:800,energy:90,energyMax:100,attack:10,hpMax:100,hp:100,defMax:100,def:100,luck:0,xp:0,win:0,statPoints:0,levelClaimed:1,crystals:{blue:1,green:0,red:0,purple:0},materials:{kayu:0,batu:0,kulit:0,timah:0,emas:0},items:[],equipped:{weapon:'',shield:'',helmet:'',armor:'',shoes:'',bag:'',ring:''},weaponLevels:{},jobCount:0,dunCount:0,killCount:0,misiCount:{},misiCooldown:{},dunCooldown:{},misiReady:-1,lastDaily:0,dailyStreak:0,settings:{mode:'auto',sound:true}}}
+window.login=async function(){const nama=uName.value.trim(),pw=uPass.value;if(!nama)return toast('Isi nama');if(pw.length<6)return toast('Password 6+');
+const email=nama.toLowerCase().replace(/[^a-z0-9]/g,'')+'@ganuquest.local';toast('Login Firebase...');
+try{let user;try{user=(await signInWithEmailAndPassword(auth,email,pw)).user}catch(e){try{user=(await createUserWithEmailAndPassword(auth,email,pw)).user}catch(e2){return toast('Password salah!')}}
+uid=user.uid;const snap=await get(ref(db,'players/'+uid));
+if(snap.exists()){S=Object.assign(fresh(nama),snap.val());S.crystals.purple=S.crystals.purple||0;S.equipped.bag=S.equipped.bag||'';S.equipped.ring=S.equipped.ring||'';S.killCount=S.killCount||0;S.user=nama}
+else{S=fresh(nama);await set(ref(db,'players/'+uid),S)}
+localStorage.setItem('ganuQuestV11',JSON.stringify(S));loginPage.style.display='none';render();showLoading();setTimeout(loadRanking,1500)}catch(e){toast('Login gagal')}};
+window.logout=async function(){uid=null;try{await signOut(auth)}catch(e){}location.reload()};
 </script>
 </body></html>
-<!-- ===== SIAP FULL 4/4 FINAL ASIA ===== -->
