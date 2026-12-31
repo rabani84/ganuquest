@@ -255,7 +255,7 @@ document.getElementById('defLabel').textContent=Math.max(0,Math.floor(S.def))+'/
 if(document.getElementById('pointProg'))document.getElementById('pointProg').textContent='⭐ Point: '+S.statPoints+' • Tekan Untuk Agih Stat';
 document.getElementById('mechEnergy').textContent='Energy: '+S.energy+' / '+totalEnergyMax();
 let day=(S.dailyStreak%7)+1;document.getElementById('dailyText').textContent=canClaimDaily()?('Hari '+day+' • Claim sekarang!'):('✅ Dah Claim • Streak: '+S.dailyStreak);document.getElementById('dailyBtn').textContent=canClaimDaily()?'CLAIM 🎁':'✅ DAH CLAIM';document.getElementById('dailyBtn').disabled=!canClaimDaily();
-document.getElementById('homeAvatarImg').src=S.char==='female'?'https://i.imgur.com/RWoiCDr.png':'https://i.imgur.com/jDQw7MT.png';document.getElementById('homeName').textContent=S.user;document.getElementById('homeClass').textContent=(S.char==='female'?'Pahlawan Perempuan':'Pahlawan Lelaki')+' • Level '+lvl+' • '+S.xp+' XP';
+document.getElementById('homeAvatarImg').src=S.char==='female'?'https://i.imgur.com/RWoiCDr.png':'https://i.imgur.com/jDQw7MT.png';document.getElementById('homeName').textContent=S.user;document.getElementById('homeClass').textContent=myStatusName()+' • Level '+lvl+' • '+S.xp+' XP';
 document.getElementById('homeStats').innerHTML='⚔️ Attack: <b>'+atk+'</b> • 🛡️ DEF Max: <b>'+dMax+'</b><br>❤️ HP Max: <b>'+hMax+'</b> • ⚡ Energy Max: <b>'+totalEnergyMax()+'</b> • 🍀 Luck: <b>'+S.luck+'%</b><br>💰 '+fmt(S.money)+' • 🏆 Menang: <b>'+S.win+'</b>';
 document.getElementById('crystalDetail').innerHTML='🔵 Biru: <b>'+S.crystals.blue+'</b> • 🟢 Hijau: <b>'+S.crystals.green+'</b> • 🔴 Merah: <b>'+S.crystals.red+'</b>';
 document.getElementById('matDetail').innerHTML='🪵 Kayu: <b>'+S.materials.kayu+'</b> • 🪨 Batu: <b>'+S.materials.batu+'</b> • 🐲 Kulit: <b>'+S.materials.kulit+'</b> • 🥫 Timah: <b>'+S.materials.timah+'</b> • 🥇 Emas: <b>'+S.materials.emas+'</b>';
@@ -339,5 +339,28 @@ window.loadRanking=async function(){const el=document.getElementById('rankList')
 function freshPlayer(n){return{user:n,char:'',money:800,energy:90,energyMax:100,attack:10,hpMax:100,hp:100,defMax:100,def:100,luck:0,xp:0,win:0,statPoints:0,levelClaimed:1,crystals:{blue:1,green:0,red:0},materials:{kayu:0,batu:0,kulit:0,timah:0,emas:0},items:[],equipped:{weapon:'',shield:'',helmet:'',armor:'',shoes:''},weaponLevels:{},jobCount:0,dunCount:0,misiCount:{},misiCooldown:{},dunCooldown:{},misiReady:-1,lastDaily:0,dailyStreak:0,settings:{mode:'auto',sound:true}};}
 window.login=async function(){const nama=document.getElementById('uName').value.trim(),pw=document.getElementById('uPass').value;if(!nama)return toast('Isi nama dulu!');if(pw.length<6)return toast('Password 6 huruf ke atas!');const email=nama.toLowerCase().replace(/[^a-z0-9]/g,'')+'@ganuquest.local';toast('Tengah login Firebase...');try{let user;try{user=(await signInWithEmailAndPassword(auth,email,pw)).user;}catch(e){try{user=(await createUserWithEmailAndPassword(auth,email,pw)).user;}catch(e2){return toast('Password salah!');}}uid=user.uid;const snap=await get(ref(db,'players/'+uid));if(snap.exists()){S=Object.assign(freshPlayer(nama),snap.val());if(!S.items)S.items=[];if(!S.misiCount)S.misiCount={};if(!S.misiCooldown)S.misiCooldown={};if(!S.dunCooldown)S.dunCooldown={};if(!S.weaponLevels)S.weaponLevels={};S.user=nama;}else{S=freshPlayer(nama);await set(ref(db,'players/'+uid),S);}localStorage.setItem('ganuQuestV11',JSON.stringify(S));document.getElementById('loginPage').style.display='none';render();showLoading();setTimeout(()=>loadRanking(),1500);}catch(e){toast('Login gagal');console.log(e);}};
 window.logout=async function(){uid=null;try{await signOut(auth);}catch(e){}location.reload();};
+let statusList=[
+{name:'⚔️ Pahlawan Lelaki',level:1,bonus:0},
+{name:'🛡️ Panglima',level:50,bonus:10},
+{name:'👑 Panglima Utama',level:100,bonus:20},
+{name:'🐲 Hulubalang Diraja',level:150,bonus:40},
+{name:'🌊 Laksamana Agung',level:200,bonus:70},
+{name:'🔥 Maharaja Pahlawan',level:250,bonus:120},
+{name:'👑 Raja Pahlawan',level:300,bonus:180},
+{name:'⚡ Pendekar Agung',level:350,bonus:260},
+{name:'🌟 Lagenda Hidup',level:400,bonus:360},
+{name:'🐉 Dewa Pahlawan',level:500,bonus:500}
+];
+function myLevel(){return S.level||S.lv||(Math.floor((S.xp||0)/100)+1);}
+function statusIdx(){let idx=0;statusList.forEach(function(s,i){if(myLevel()>=s.level)idx=i;});return idx;}
+function myStatus(){return statusList[statusIdx()];}
+function myStatusName(){if(statusIdx()===0)return S.char==='female'?'Pahlawan Perempuan':'Pahlawan Lelaki';return myStatus().name;}
+function statusBonus(){return myStatus().bonus;}
+function renderStatus(){let i=statusIdx(),s=statusList[i];if(S.statusIdx===undefined){S.statusIdx=i;}else if(i>S.statusIdx){S.statusIdx=i;setTimeout(function(){alert('🎉 STATUS NAIK!\nSekarang awak '+s.name+'\nBonus ATK/DEF/HP +'+s.bonus);},300);}}
+const _totalAtk=totalAtk;totalAtk=function(){return _totalAtk()+statusBonus();};
+const _totalDefMax=totalDefMax;totalDefMax=function(){return _totalDefMax()+statusBonus();};
+const _totalHpMax=totalHpMax;totalHpMax=function(){return _totalHpMax()+statusBonus();};
+const _renderStatus=render;render=function(){_renderStatus();renderStatus();};
+if(typeof S!=='undefined'&&S)render();
 </script>
 </body></html>
