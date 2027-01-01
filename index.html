@@ -372,4 +372,13 @@ window.logout=async function(){uid=null;try{await signOut(auth);}catch(e){}locat
 window.pushEventScore=async function(dateStr,total,hits){if(!uid)return;try{await set(ref(db,'eventNaga/'+dateStr+'/'+uid),{name:S.user||'Player',char:S.char||'male',total:total,hits:hits,at:Date.now()});}catch(e){console.log(e);}};
 window.loadEventTop=async function(dateStr){if(!uid)return;try{const snap=await get(query(ref(db,'eventNaga/'+dateStr),orderByChild('total'),limitToLast(5)));let list=[];snap.forEach(c=>{list.push({id:c.key,...c.val()});});list.sort((a,b)=>(b.total||0)-(a.total||0));eventTopCache=list.map(p=>({...p,isMe:p.id===uid}));window.myEventRank=list.findIndex(p=>p.id===uid);if(typeof updateEventUI==='function')updateEventUI();}catch(e){console.log(e);}};
 </script>
+<!-- BUTANG EVENT NAGA BARU - BOLEH TEKAN -->
+<div id="eventBtn" onclick="showEventNaga()" style="position:fixed; bottom:90px; right:15px; z-index:9999; background:red; color:white; padding:12px 15px; border-radius:50%; font-weight:bold; cursor:pointer; box-shadow:0 0 15px red; text-align:center;">🔥<br>EVENT<br>NAGA</div>
+
+<script>
+function showEventNaga() {
+  alert("EVENT JADI! Nanti sis sambung ke page Naga");
+  // Nanti kita letak code buka page Naga kat sini
+}
+</script>
 </body></html>
