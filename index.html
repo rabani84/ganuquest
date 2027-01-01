@@ -219,7 +219,15 @@ let weapons=[
 {id:'ArmorLegend',name:'Armor Legend Ganu',price:999999,emoji:'👑',atk:0,def:50,hp:100,desc:'LEGEND +50 DEF +100 HP',cat:'ARMOR',rare:'LEGEND'},
 {id:'BegUnicorn',name:'Beg Unicorn Pelangi',price:250000,img:'https://i.imgur.com/6n7xixw.png',atk:100,def:100,desc:'+100 ATK +100 DEF • Boleh +20',cat:'BAG',rare:'LEGEND',maxUp:20,upAtk:10,upDef:10},
 {id:'BegTentera',name:'Beg Tentera',price:250000,img:'https://i.imgur.com/hq8i1OJ.png',energy:100,hp:100,desc:'+100 Energy +100 HP • Boleh +20',cat:'BAG',rare:'LEGEND',maxUp:20,upEnergy:10,upHp:10},
-{id:'CincinNaga',name:'Cincin Emas Naga',price:999999,img:'https://i.imgur.com/ZbzsasS.png',atk:150,def:150,hp:100,desc:'+150 ATK +150 DEF +100 HP • Craft • Boleh +20',cat:'RING',rare:'LEGEND',maxUp:20,upAtk:10,upDef:10,upHp:10}
+{id:'CincinNaga',name:'Cincin Emas Naga',price:999999,img:'https://i.imgur.com/ZbzsasS.png',atk:150,def:150,hp:100,desc:'+150 ATK +150 DEF +100 HP • Craft • Boleh +20',cat:'RING',rare:'LEGEND',maxUp:20,upAtk:10,upDef:10,upHp:10},
+{id:'PedangDuoDamascus',name:'Pedang Duo Damascus',price:150000,img:'https://i.imgur.com/1W9tvud.png',atk:200,desc:'+200 Attack • Boleh +20',cat:'WEAPON',rare:'LEGEND',maxUp:20,upAtk:10},
+{id:'PedangUnguDamascus',name:'Pedang Ungu Damascus',price:150000,img:'https://i.imgur.com/neHowuh.png',atk:200,desc:'+200 Attack • Boleh +20',cat:'WEAPON',rare:'LEGEND',maxUp:20,upAtk:10},
+{id:'PedangHijauDamascus',name:'Pedang Hijau Damascus',price:150000,img:'https://i.imgur.com/x38x6yK.png',atk:200,desc:'+200 Attack • Boleh +20',cat:'WEAPON',rare:'LEGEND',maxUp:20,upAtk:10},
+{id:'PedangRajaDamascus',name:'Pedang Raja Damascus',price:150000,img:'https://i.imgur.com/4WdtZda.png',atk:200,desc:'+200 Attack • Boleh +20',cat:'WEAPON',rare:'LEGEND',maxUp:20,upAtk:10},
+{id:'PedangApiDamascus',name:'Pedang Api Damascus',price:150000,img:'https://i.imgur.com/jzwgoaq.png',atk:200,desc:'+200 Attack • Boleh +20',cat:'WEAPON',rare:'LEGEND',maxUp:20,upAtk:10},
+{id:'BajuUnguDamascus',name:'Baju Ungu Damascus',price:150000,img:'https://i.imgur.com/1TgsBZx.png',atk:0,def:200,desc:'+200 Defense • Boleh +20 • Set Ungu',cat:'ARMOR',rare:'LEGEND',maxUp:20,upDef:10},
+{id:'TopiUnguDamascus',name:'Topi Ungu Damascus',price:150000,img:'https://i.imgur.com/erN1aqh.png',atk:0,def:200,desc:'+200 Defense • Boleh +20 • Set Ungu',cat:'ARMOR',rare:'LEGEND',maxUp:20,upDef:10},
+{id:'KasutUnguDamascus',name:'Kasut Ungu Damascus',price:150000,img:'https://i.imgur.com/HjPHepn.png',atk:0,def:200,desc:'+200 Defense • Boleh +20 • Set Ungu',cat:'ARMOR',rare:'LEGEND',maxUp:20,upDef:10}
 ];
 let jobs=[{name:'Potong Kayu',time:30,rm:120,xp:8,energy:5,emoji:'🪓'},{name:'Tangkap Ikan',time:45,rm:160,xp:10,energy:7,emoji:'🎣'},{name:'Kumpul Herba',time:60,rm:200,xp:12,energy:8,emoji:'🌿'},{name:'Hantar Barang Kampung',time:90,rm:300,xp:15,energy:10,emoji:'🛵'}];
 let missions=[{name:'Misi 1: Latihan Kampung',level:1,sec:60,energy:8,xp:20,rm:2000,emoji:'🎯',rewardText:'20 XP + RM 2000 + 🪵 Kayu x20',give:{kayu:20}},{name:'Misi 2: Buru Hantu Raya',level:5,sec:90,energy:10,xp:40,rm:4000,emoji:'👻',rewardText:'40 XP + RM 4000 + 🪨 Batu x20 + 🪵 Kayu x20',give:{batu:20,kayu:20}},{name:'Misi 3: Buru Naga Kecik',level:10,sec:120,energy:12,xp:60,rm:7000,emoji:'🐲',rewardText:'60 XP + RM 7000 + 🐲 Kulit x20 + 🪨 Batu x20',give:{kulit:20,batu:20}},{name:'Misi 4: Lawan Jin Api',level:20,sec:150,energy:15,xp:90,rm:12000,emoji:'🔥',rewardText:'90 XP + RM 12000 + 🥫 Timah x20 + 🐲 Kulit x20',give:{timah:20,kulit:20}},{name:'Misi 5: Raja Jin Terakhir',level:30,sec:180,energy:20,xp:130,rm:20000,emoji:'👑',rewardText:'130 XP + RM 20000 + 🥇 Emas x20 + 🥫 Timah x20',give:{emas:20,timah:20}}];
@@ -241,9 +249,10 @@ function fmtTime(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+Strin
 function curLevel(){return 1+Math.floor(S.xp/100);}
 function itemIcon(w,cls){if(w.img)return `<img src="${w.img}" class="${cls||'item-img'}">`;return `<span>${w.emoji}</span>`;}
 function bonusStat(id,field){let w=weapons.find(x=>x.id===id);if(!w)return 0;let l=S.weaponLevels[id]||0;let base=w[field]||0;let up=0;if(field==='atk')up=w.maxUp?(w.upAtk||0)*l:3*l;if(field==='def')up=(w.upDef||0)*l;if(field==='hp')up=(w.upHp||0)*l;if(field==='energy')up=(w.upEnergy||0)*l;return base+up;}
-function totalAtk(){let b=S.attack;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'atk');});return b;}
-function totalDefMax(){let b=S.defMax;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'def');});return b;}
-function totalHpMax(){let b=S.hpMax;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'hp');});return b;}
+function setUngu(){let e=Object.values(S.equipped);return ['BajuUnguDamascus','TopiUnguDamascus','KasutUnguDamascus'].every(id=>e.includes(id));}
+function totalAtk(){let b=S.attack;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'atk');});if(setUngu())b+=300;return b;}
+function totalDefMax(){let b=S.defMax;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'def');});if(setUngu())b+=300;return b;}
+function totalHpMax(){let b=S.hpMax;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'hp');});if(setUngu())b+=1000;return b;}
 function totalEnergyMax(){let b=S.energyMax;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'energy');});return b;}
 function applyMode(){let m=S.settings.mode,eff=m;if(m==='auto'){let w=window.innerWidth;eff=w<600?'phone':w<1000?'tablet':'pc';}document.body.classList.remove('mode-phone','mode-tablet','mode-pc');document.body.classList.add('mode-'+eff);let tabs=document.querySelector('.tabs');if(tabs)tabs.style.maxWidth=(eff==='phone'?'480px':eff==='tablet'?'800px':'1150px');let info=document.getElementById('modeInfo');if(info)info.textContent=m==='auto'?'Auto: '+eff.toUpperCase()+' ('+window.innerWidth+'px)':'Manual: '+m.toUpperCase();document.querySelectorAll('#modeBtns button').forEach(b=>{let v=b.textContent.includes('AUTO')?'auto':b.textContent.includes('PHONE')?'phone':b.textContent.includes('TABLET')?'tablet':'pc';b.classList.toggle('on',v===m);});}
 function setMode(m){S.settings.mode=m;save();applyMode();toast('📱 Mode: '+m.toUpperCase());}
