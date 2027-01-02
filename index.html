@@ -1,217 +1,422 @@
 <!DOCTYPE html>
-<html lang="ms">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Bill Print by Banie</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GANUQUEST v1.9 RANKING</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial;margin:0;padding:10px;background:#f2f2f2;padding-bottom:120px}
-h1{text-align:center;font-size:22px;margin:8px}
-input{width:100%;padding:14px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;background:#fff}
-button{padding:14px 10px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
-.btn-hijau{background:#00a651;color:#fff;width:100%}
-.btn-biru{background:#0066ff;color:#fff}
-.btn-merah{background:#e00;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#fff;border:1px solid #ddd;border-radius:14px;padding:10px;text-align:center;position:relative;min-height:140px}
-.card img{width:100%;height:70px;object-fit:cover;border-radius:10px;background:#eee}
-.card b{display:block;font-size:15px;margin:6px 0 2px}
-.editBtn{position:absolute;top:6px;right:6px;background:#ffcc00;border:none;border-radius:50%;width:34px;height:34px;padding:0}
-.deleteBtn{position:absolute;top:6px;left:6px;background:#e00;color:#fff;border:none;border-radius:50%;width:34px;height:34px;padding:0}
-.box{background:#fff;padding:14px;border-radius:14px;margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:10px 4px;border-bottom:1px solid #eee;text-align:left}
-.qtyBtn{background:#eee;color:#000;padding:8px 12px;border-radius:8px;font-size:18px}
-.totalBox{background:#000;color:#fff;padding:14px;border-radius:14px;text-align:center;margin-top:12px}
-.sticky{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;border-top:2px solid #000;display:flex;gap:8px;z-index:99}
-.sticky button{flex:1}
-#reportBox{display:none;background:#fff;padding:14px;border-radius:14px;margin-top:12px;border:2px solid #000}
-.tabBtn{flex:1;padding:12px;background:#eee;color:#000}
-.tabBtn.active{background:#000;color:#fff}
-.tabRow{display:flex;gap:8px;margin-bottom:10px}
-.billImgBtns{display:flex;gap:8px;margin-top:12px}
-.billImgBtns button{flex:1}
-#billArea{background:#fff;padding:10px;border-radius:6px}
-@media print{ .no-print,.sticky,#reportBox,.billImgBtns{display:none!important} body{padding:0;background:#fff} .totalBox{background:#fff;color:#000;border:1px solid #000} }
-</style>
-</head>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#040a14 url('https://i.imgur.com/Bh6Xvo6m.jpeg') center top/cover no-repeat;color:#fff;font-family:'Segoe UI',Arial,sans-serif;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:rgba(2,6,14,.55);z-index:-1}
+body.mode-phone #app{max-width:480px} body.mode-tablet #app{max-width:800px} body.mode-pc #app{max-width:1150px}
+body.mode-tablet .grid2{grid-template-columns:repeat(3,1fr)} body.mode-pc .grid2{grid-template-columns:repeat(4,1fr)}
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,10,20,.45)}
+.login-card{width:100%;max-width:380px;background:rgba(10,15,30,.30);backdrop-filter:blur(4px);border:2px solid rgba(168,85,247,.8);border-radius:22px;padding:22px 20px;text-align:center;box-shadow:0 0 35px rgba(168,85,247,.35)}
+.login-logo{width:170px;height:170px;object-fit:cover;border-radius:50%;border:3px solid #facc15;box-shadow:0 0 25px rgba(250,204,21,.7);margin:0 auto 8px;display:block;background:#fff}
+.login-card h1{font-size:30px;line-height:1}.login-card h1 span{color:#facc15}.login-card h1 b{color:#00ff88}
+.login-card p{color:#fff;font-size:13px;margin:6px 0 16px;line-height:1.5;text-shadow:0 1px 4px #000}
+.login-card input{width:100%;padding:13px 14px;margin:6px 0;border-radius:12px;border:1px solid #4c1d95;background:rgba(7,19,34,.75);color:#fff;font-size:15px;outline:none}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer}
+.btn-purple{background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff}.btn-green{background:linear-gradient(135deg,#00ff88,#00b359);color:#02160c}.btn-dark{background:rgba(18,40,58,.75);color:#fff;border:1px solid #2a4a63}.btn-blue{background:linear-gradient(135deg,#00e5ff,#0077ff);color:#02141f}.btn-red{background:linear-gradient(135deg,#ff3b3b,#b91c1c);color:#fff}.btn-gold{background:linear-gradient(135deg,#facc15,#f59e0b);color:#02160c}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.small{font-size:12px;color:#e2e8f0;margin-top:10px;line-height:1.5;text-shadow:0 1px 3px #000}
+#app{display:none;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:88px;background:transparent}
+.top{position:sticky;top:0;z-index:20;background:rgba(4,10,20,.30);backdrop-filter:blur(4px);padding:10px 12px 8px;border-bottom:2px solid rgba(168,85,247,.7)}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.logo{font-weight:900;font-size:20px;flex:1;display:flex;align-items:center;gap:6px;text-shadow:0 2px 6px #000}.logo img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #facc15;background:#fff}.logo i{color:#facc15;font-style:normal}.logo b{color:#00ff88}
+.pill{font-size:11px;background:rgba(7,26,44,.65);border:1px solid rgba(30,74,102,.9);padding:5px 8px;border-radius:999px;white-space:nowrap;text-shadow:0 1px 3px #000}
+.icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid #a855f7;background:rgba(26,10,46,.6);font-size:18px;cursor:pointer;flex-shrink:0}
+.stats{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.stat{flex:1;min-width:70px;background:rgba(7,26,44,.30);backdrop-filter:blur(4px);border:1px solid rgba(30,74,102,.8);border-radius:12px;padding:7px 4px;text-align:center}
+.stat small{display:block;font-size:9px;color:#cbd5e1;text-shadow:0 1px 3px #000}.stat b{font-size:13px;text-shadow:0 1px 3px #000}
+.money{color:#00ff88}.crystal{color:#00e5ff}
+.banner{margin:10px 12px 0;background:rgba(42,10,74,.30);backdrop-filter:blur(4px);border:1px solid rgba(168,85,247,.8);border-radius:14px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.banner h3{font-size:14px;text-shadow:0 1px 3px #000}.banner p{font-size:12px;color:#e9d5ff;margin-top:3px;text-shadow:0 1px 3px #000}
+.timer-right{background:#00ff88;color:#02160c;font-weight:900;padding:7px 10px;border-radius:10px;font-size:15px;white-space:nowrap;min-width:62px;text-align:center}
+.bar{height:8px;background:rgba(18,40,58,.6);border-radius:999px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#00ff88);transition:width .3s}
+.bar-def i{background:linear-gradient(90deg,#00e5ff,#3b82f6)} .bar-hp i{background:linear-gradient(90deg,#ff3b3b,#ffaa00)}
+.stat3{display:flex;gap:5px;margin-top:8px}
+.statBox{flex:1;min-width:70px;background:rgba(7,26,44,.30);backdrop-filter:blur(4px);border:1px solid rgba(30,74,102,.8);border-radius:12px;padding:7px 4px;text-align:center}
+.statBox.atk{border-color:rgba(250,204,21,.8)} .statBox.def{border-color:rgba(0,229,255,.8)} .statBox.hp{border-color:rgba(255,59,59,.8)}
+.statIcon{font-size:18px;line-height:1}
+.statLabel{font-size:9px;color:#cbd5e1;letter-spacing:1px;margin:2px 0 1px}
+.statNum{font-size:13px;font-weight:900;line-height:1.2;text-shadow:0 1px 3px #000}
+.statBox .bar{height:6px;margin:6px 0 0}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:rgba(5,15,28,.30);backdrop-filter:blur(4px);border-top:2px solid rgba(168,85,247,.7);z-index:30;padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+.tab{flex:1;text-align:center;padding:8px 2px 6px;font-size:10px;color:#cbd5e1;cursor:pointer;border-radius:10px;text-shadow:0 1px 3px #000}.tab.active{background:rgba(26,10,46,.65);color:#fff}.tab span{display:block;font-size:20px}
+.page{padding:12px;display:none}.page.active{display:block}
+.section-title{font-size:13px;color:#facc15;letter-spacing:1px;margin:8px 2px 8px;font-weight:900;text-shadow:0 2px 5px #000}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:rgba(10,26,44,.30);backdrop-filter:blur(4px);border:1px solid rgba(30,74,102,.8);border-radius:16px;padding:11px}
+.card.glowing{border-color:#facc15;box-shadow:0 0 20px rgba(250,204,21,.7)}
+.card .emoji{font-size:36px;text-align:center;margin:2px 0 6px}
+.card h4{font-size:13px;line-height:1.2;min-height:32px;text-shadow:0 1px 3px #000}
+.card .price{font-size:12px;color:#00ff88;font-weight:800;margin:4px 0}
+.card .desc{font-size:11px;color:#e2e8f0;line-height:1.3;min-height:28px}
+.btn-small{width:100%;padding:9px;border:none;border-radius:9px;font-weight:900;font-size:12px;cursor:pointer;margin-top:6px}
+.btn-small.blue{background:#00e5ff;color:#02141f}.btn-small.green{background:#00ff88;color:#02160c}.btn-small.grey{background:rgba(26,51,72,.7);color:#fff}.btn-small.purple{background:#a855f7;color:#fff}.btn-small.orange{background:#ffaa00;color:#02160c}.btn-small.red{background:#ff3b3b;color:#fff}.btn-small.gold{background:#facc15;color:#02160c}
+.card1{background:rgba(10,26,44,.30);backdrop-filter:blur(4px);border:1px solid rgba(30,74,102,.8);border-radius:16px;padding:13px;margin-bottom:10px}
+.card1-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card1-head h4{font-size:14px;text-shadow:0 1px 3px #000}.card1-head p{font-size:12px;color:#e2e8f0;margin-top:2px;text-shadow:0 1px 3px #000}
+input[type=number],input[type=text],select{width:100%;padding:11px;border-radius:10px;border:1px solid #1e4a66;background:rgba(7,19,34,.75);color:#fff;margin:8px 0}
+.row2{display:flex;gap:8px}.row2>*{flex:1}.row3{display:flex;gap:6px}.row3>*{flex:1}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#00ff88;color:#02160c;padding:12px 16px;border-radius:999px;font-weight:900;font-size:13px;z-index:9999;display:none;max-width:92%;text-align:center;box-shadow:0 0 20px rgba(0,255,136,.6)}
+.stat-row{display:flex;justify-content:space-between;align-items:center;background:rgba(7,19,34,.55);border:1px solid #1e4a66;border-radius:12px;padding:10px;margin-bottom:8px;gap:8px}
+.stat-row b{font-size:13px;flex:1}.stat-row span{font-size:11px;color:#cbd5e1}
+.stat-input{width:64px!important;margin:0!important;text-align:center;padding:8px!important}
+.btn-plus{background:#a855f7;color:#fff;border:none;padding:8px 10px;border-radius:9px;font-weight:900;cursor:pointer}
+.btn-minus{background:#1a3348;color:#fff;border:none;padding:8px 10px;border-radius:9px;font-weight:900;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal-box{width:100%;max-width:480px;background:#0a1a2c;border:2px solid #a855f7;border-bottom:none;border-radius:20px 20px 0 0;padding:18px 14px 28px;max-height:88vh;overflow:auto}
+.set-row{display:flex;justify-content:space-between;align-items:center;background:#071322;border:1px solid #1e4a66;border-radius:12px;padding:11px;margin-bottom:8px}
+.set-row b{font-size:13px}.set-row span{font-size:11px;color:#9fc6d8}
+.mode-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.mode-btns button{flex:1;min-width:70px;padding:9px;border-radius:10px;border:1px solid #1e4a66;background:#071322;color:#fff;font-weight:800;font-size:12px;cursor:pointer}.mode-btns button.on{background:#a855f7;color:#fff}
+#loadingPage{display:none;min-height:100vh;align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;background:rgba(4,10,20,.45)}
+#charPage{display:none;min-height:100vh;align-items:center;justify-content:center;padding:16px}
+.char-card{width:100%;max-width:380px;background:rgba(20,10,40,.30);backdrop-filter:blur(4px);border:2px solid rgba(168,85,247,.8);border-radius:22px;padding:22px;text-align:center}
+.char-img{width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid #facc15;box-shadow:0 0 20px rgba(250,204,21,.7);margin:0 auto 8px;display:block;background:#fff}
+.avatar-big{width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid #facc15;box-shadow:0 0 22px rgba(250,204,21,.8);margin:0 auto 6px;display:block;background:#fff}
+.daily-box{background:rgba(59,42,0,.30);backdrop-filter:blur(4px);border:2px solid rgba(250,204,21,.85);border-radius:16px;padding:13px;margin-bottom:10px}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,50px);gap:10px;justify-content:center;margin:10px 0}
+.inv-item{width:50px;height:50px;background:rgba(7,19,34,.65);border:2px solid #1e4a66;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px;position:relative;cursor:pointer}
+.inv-item:active{transform:scale(.92)}
+.inv-item.equipped{border-color:#00ff88;box-shadow:0 0 10px rgba(0,255,136,.8)}
+.inv-item.legend{border-color:#facc15;box-shadow:0 0 12px rgba(250,204,21,.8)}
+.inv-item .icon{font-size:24px;line-height:1}
+.inv-item .lvl{position:absolute;top:-6px;right:-6px;background:#a855f7;color:#fff;font-size:9px;font-weight:900;padding:1px 5px;border-radius:999px;z-index:2}
+.inv-item .qty{position:absolute;bottom:-6px;right:-6px;background:#00ff88;color:#02160c;font-size:9px;font-weight:900;padding:1px 5px;border-radius:999px;z-index:2}
+.inv-item .use{position:absolute;bottom:-6px;left:-6px;background:#facc15;color:#02160c;font-size:8px;font-weight:900;padding:1px 4px;border-radius:999px;z-index:2}
+.equip-wrap{display:flex;flex-direction:column;gap:6px;margin:10px 0;background:rgba(2,6,14,.55);border:1px solid rgba(168,85,247,.5);border-radius:16px;padding:12px 16px;align-items:center;overflow:hidden}
+.equip-top,.equip-bottom{display:flex;justify-content:center;width:100%}
+.equip-mid{display:grid;grid-template-columns:48px 1fr 48px;gap:4px;align-items:center;justify-items:center;width:100%}
+.equip-col{display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;height:auto;width:48px}
+.equip-slot{width:44px;height:44px;flex-shrink:0;background:rgba(10,10,18,.9);border:2px solid #2a2a3a;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;cursor:pointer;opacity:.55;filter:grayscale(1)}
+.equip-slot:active{transform:scale(.92)}
+.equip-slot.filled{border-color:#00ff88;box-shadow:0 0 12px rgba(0,255,136,.8);opacity:1;filter:none;background:rgba(7,19,34,.9)}
+.equip-slot.legend{border-color:#facc15;box-shadow:0 0 14px rgba(250,204,21,.9)}
+.equip-slot .lvl{position:absolute;top:-6px;right:-6px;background:#a855f7;color:#fff;font-size:9px;font-weight:900;padding:1px 5px;border-radius:999px;z-index:2}
+.equip-body-wrap{height:245px;width:100%;display:flex;align-items:center;justify-content:center}
+.equip-chibi{height:235px;object-fit:contain;display:block}
+.rank-row{display:flex;align-items:center;gap:9px;background:rgba(7,19,34,.55);border:1px solid #1e4a66;border-radius:12px;padding:8px 10px;margin-bottom:7px}
+.rank-row.me{border-color:#00ff88;box-shadow:0 0 12px rgba(0,255,136,.55);background:rgba(0,255,136,.12)}
+.rank-row .medal{font-size:20px;width:34px;text-align:center}
+.rank-row img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #facc15;background:#fff}
+.rank-row .rname{flex:1;min-width:0}.rank-row .rname b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rank-row .rname span{font-size:11px;color:#cbd5e1}
+.rank-row .rlvl{text-align:right}.rank-row .rlvl b{color:#facc15;font-size:14px}.rank-row .rlvl span{display:block;font-size:11px;color:#e2e8f0}
+.equip-slot-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:48px}
+.slot-label{font-size:8px;font-weight:900;color:#cbd5e1;letter-spacing:.5px;text-align:center;line-height:1}
+.equip-slot.filled + .slot-label{color:#00ff88}
+.item-label{font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;display:inline-block;margin:2px 0}
+.label-biasa{background:#334155;color:#fff}
+.label-rare{background:#7c3aed;color:#fff}
+.label-legend{background:#facc15;color:#02160c}
+.label-weapon{background:#ff3b3b;color:#fff}
+.label-armor{background:#00e5ff;color:#02141f}
+.label-bag{background:#ffaa00;color:#02160c}
+.label-ring{background:#ff69b4;color:#fff}
+.cat-label{font-size:10px;font-weight:900;color:#facc15;letter-spacing:1px;margin:10px 2px 6px}
+.inv-label{font-size:9px;color:#e2e8f0;text-align:center;margin-top:4px;line-height:1.2;max-width:60px;overflow:hidden}
+.item-img{width:34px;height:34px;object-fit:cover;border-radius:8px;display:block}
+.item-img-big{width:42px;height:42px;object-fit:cover;border-radius:10px;display:block;margin:0 auto}
+/* ===== FIX SCROLL JUAL BALIK v1.9.1 ===== */
+#sellBox{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;overscroll-behavior:contain;scroll-behavior:auto}
+#pg-profil{overscroll-behavior:contain}
+/* ===== EVENT NAGA MERAH - BARU ===== */
+#eventHudBtn{position:fixed;right:12px;bottom:88px;z-index:50;display:none;width:74px;height:74px;border-radius:50%;border:3px solid #facc15;background:radial-gradient(circle at 30% 30%,#ff6b6b,#b91c1c);color:#fff;font-weight:900;font-size:11px;cursor:pointer;box-shadow:0 0 22px rgba(255,59,59,.9);animation:eventPulse 1s infinite;text-align:center;line-height:1.2}
+@keyframes eventPulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.event-poster{width:100%;border-radius:16px;border:2px solid #ff3b3b;box-shadow:0 0 20px rgba(255,59,59,.6);display:block}
+#hitBtn{position:fixed;right:12px;bottom:88px;z-index:60;width:88px;height:88px;border-radius:50%;border:3px solid #facc15;background:radial-gradient(circle at 30% 30%,#ffaa00,#ff3b3b);color:#fff;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 0 25px rgba(255,170,0,.9);line-height:1.1}
+#hitBtn:disabled{opacity:.55;filter:grayscale(.6)}
+#hitBtn small{display:block;font-size:10px;margin-top:2px}
+.dmg-float{position:fixed;right:30px;bottom:190px;z-index:70;font-size:28px;font-weight:900;color:#facc15;text-shadow:0 2px 10px #000;animation:dmgUp 1.2s ease-out forwards;pointer-events:none}
+@keyframes dmgUp{0%{opacity:1;transform:translateY(0) scale(.8)}100%{opacity:0;transform:translateY(-70px) scale(1.2)}}
+.event-board{position:relative;width:100%;margin:0 auto 14px;border-radius:18px;overflow:hidden;border:2px solid #b45309}
+.event-board>img{width:100%;display:block}
+.event-overlay{position:absolute;left:5%;right:5%;top:20.5%;background:rgba(5,10,20,.72);border:1px solid rgba(250,204,21,.65);border-radius:14px;padding:8px 10px}
+.event-overlay .rank-row{background:transparent!important;border:none!important;border-bottom:1px solid rgba(250,204,21,.35)!important;border-radius:0!important;margin:0!important;padding:7px 2px!important}
+.event-overlay .rank-row:last-child{border-bottom:none!important}
+.event-overlay .rname b{color:#fff;text-shadow:0 2px 4px #000}
+.event-overlay .rname span{color:#fde68a}
+.event-overlay .rlvl b{color:#facc15;text-shadow:0 2px 4px #000}
+.event-overlay p{color:#fff!important;text-align:center}
+</style></head>
 <body>
-
-<h1 class="no-print">🖨️ Bill Print by Banie</h1>
-
-<div class="box no-print">
-<h3>➕ Tambah Barang</h3>
-<input id="nama" placeholder="Nama cth: Print Hitam Putih A4">
-<input id="jual" type="number" step="0.01" inputmode="decimal" placeholder="Harga Jual RM">
-<input id="kos" type="number" step="0.01" inputmode="decimal" placeholder="Harga Kos RM (rahsia, untuk awak je)">
-<input id="gambar" type="file" accept="image/*">
-<button class="btn-hijau" onclick="simpanBarang()">💾 SIMPAN BARANG</button>
-<input type="hidden" id="editIndex" value="-1">
-<p style="font-size:12px;color:#888;text-align:center">⚙️ = Edit | 🗑️ = Delete</p>
+<div id="loginPage"><div class="login-card"><img src="https://i.imgur.com/iPnqSkW.png" class="login-logo"><h1><span>GANU</span><b>QUEST</b></h1><p>⚔️ RPG Ganu • Misi • Dungeon • Legend<br>v1.9 RANKING - Save Cloud ☁️</p><input id="uName" placeholder="Nama - cth: Don77" maxlength="12"><input id="uPass" type="password" placeholder="Password (6 huruf ke atas)"><button class="btn btn-purple" onclick="login()">MASUK DUNIA 🚀</button><button class="btn btn-dark" style="margin-top:8px" onclick="guest()">MAIN SEBAGAI TETAMU</button><div class="small">Nama baru = daftar terus.<br>Nama sama + password sama = save lama keluar balik.</div></div></div>
+<div id="loadingPage"><img src="https://i.imgur.com/iPnqSkW.png" style="width:160px;height:160px;object-fit:cover;border-radius:50%;border:3px solid #facc15;box-shadow:0 0 25px rgba(250,204,21,.8);background:#fff"><h1 style="font-size:36px;margin-top:10px">⚔️ <span style="color:#facc15">GANU</span><span style="color:#00ff88">QUEST</span></h1><p style="color:#fff;margin:10px 0;text-shadow:0 1px 3px #000">Memuatkan Dunia Ganu...</p><div style="width:280px;height:10px;background:rgba(18,40,58,.7);border-radius:999px;overflow:hidden"><i id="loadBar" style="display:block;height:100%;width:0%;background:linear-gradient(90deg,#a855f7,#00ff88);transition:width .2s"></i></div><p id="loadPct" style="margin-top:8px;font-weight:900">0%</p></div>
+<div id="charPage"><div class="char-card"><h2>👦👧 PILIH WATAK</h2><p style="font-size:13px;color:#e2e8f0;margin:8px 0 14px">Pilih sekali je.</p>
+<div class="card1" style="text-align:left"><img src="https://i.imgur.com/jDQw7MT.png" class="char-img"><h4>👦 LELAKI - Pahlawan Ganu</h4><p style="font-size:12px;color:#e2e8f0;margin:6px 0">⚔️ Attack +2 awal</p><button class="btn btn-purple" onclick="pickChar('male')">PILIH LELAKI 👦</button></div>
+<div class="card1" style="text-align:left"><img src="https://i.imgur.com/RWoiCDr.png" class="char-img"><h4>👧 PEREMPUAN - Pahlawan Ganu</h4><p style="font-size:12px;color:#e2e8f0;margin:6px 0">🛡️ Defense +10 awal</p><button class="btn btn-green" onclick="pickChar('female')">PILIH PEREMPUAN 👧</button></div>
+</div></div>
+<div id="app">
+<div class="top"><div class="top-row"><div class="logo"><img src="https://i.imgur.com/iPnqSkW.png"><span><i>GANU</i> <b>QUEST</b> <span style="font-size:10px;color:#e2e8f0">v1.9 ☁️</span></span></div><span class="pill" id="topUser">Don77</span><button class="icon-btn" onclick="openSettings()">⚙️</button><span class="pill" onclick="logout()" style="cursor:pointer">Keluar</span></div>
+<div class="stats"><div class="stat"><small>💰 DUIT</small><b class="money" id="sMoney">RM 0</b></div><div class="stat"><small>💎 CRYSTAL</small><b class="crystal" id="sCrystal">0</b></div><div class="stat"><small>⚡ ENERGY</small><b id="sEnergy">0</b></div><div class="stat"><small>LEVEL</small><b id="sLevel">Lv 1</b></div></div>
+<div class="stat3">
+<div class="statBox atk"><div class="statIcon">⚔️</div><div class="statLabel">ATK</div><div class="statNum" id="sAtk">0</div><div class="bar"><i style="width:100%;background:linear-gradient(90deg,#facc15,#f59e0b)"></i></div></div>
+<div class="statBox def"><div class="statIcon">🛡️</div><div class="statLabel">DEFENSE</div><div class="statNum" id="defLabel">100/100</div><div class="bar bar-def"><i id="defBar" style="width:100%"></i></div></div>
+<div class="statBox hp"><div class="statIcon">❤️</div><div class="statLabel">HP</div><div class="statNum" id="hpLabel">100/100</div><div class="bar bar-hp"><i id="hpBar" style="width:100%"></i></div></div>
 </div>
+<div style="display:flex;gap:6px;margin-top:7px"><span class="prog" id="pointProg" onclick="show('profil',document.querySelectorAll('.tab')[5])" style="flex:1;text-align:center;cursor:pointer;background:rgba(250,204,21,.85);color:#02160c">⭐ Point: 0 • Tekan Untuk Agih Stat</span></div></div>
+<div id="jobBanner" class="banner" style="display:none"><div><h3>🛠️ TENGAH KERJA NI!</h3><p id="jobText">Potong Kayu</p><p id="jobReward">Siap kang dapat RM 150</p><div class="bar"><i id="jobBar" style="width:100%"></i></div></div><div class="timer-right" id="jobTimer">0:45</div></div>
+<div id="dunBanner" class="banner" style="display:none;border-color:#ff3b3b"><div><h3>👹 TENGAH LAWAN NI!</h3><p id="dunText">Hantu Raya</p><p id="dunReward">Monster HP: 120</p><div class="bar"><i id="dunBar" style="width:100%;background:linear-gradient(90deg,#ff3b3b,#ffaa00)"></i></div></div><div class="timer-right" id="dunTimerTop" style="background:#ff3b3b">1:00</div></div>
+<div id="misiBanner" class="banner" style="display:none;border-color:#facc15"><div><h3>🎯 TENGAH BUAT MISI NI!</h3><p id="misiText">Misi 1</p><p id="misiReward">Siap kang tekan CLAIM</p><div class="bar"><i id="misiBar" style="width:100%;background:linear-gradient(90deg,#facc15,#f59e0b)"></i></div></div><div class="timer-right" id="misiTimer" style="background:#facc15;color:#02160c">1:00</div></div>
+<div id="pg-home" class="page active"><div class="section-title">🏠 HOME</div>
+<div class="daily-box"><div style="display:flex;justify-content:space-between;align-items:center"><div><h4>🎁 DAILY REWARD</h4><p id="dailyText" style="font-size:12px;color:#fde68a;margin-top:4px">Hari 1 • Claim sekarang!</p></div><button class="btn-small gold" style="width:auto;padding:10px 16px;margin:0" id="dailyBtn" onclick="claimDaily()">CLAIM 🎁</button></div></div>
+<div class="card1" style="text-align:center"><img id="homeAvatarImg" src="https://i.imgur.com/jDQw7MT.png" class="avatar-big"><h3 id="homeName">Don77</h3><p id="homeClass" style="font-size:12px;color:#e2e8f0;margin-top:4px">Pahlawan Ganu • Level 1</p><p id="homeNextStatus" style="font-size:12px;color:#facc15;font-weight:900;margin-top:4px;text-shadow:0 1px 3px #000"></p><p id="homeStats" style="font-size:13px;line-height:1.7;margin-top:8px;text-shadow:0 1px 3px #000"></p></div>
+<div class="card1" style="border-color:#a855f7"><h4>🏅 SENARAI STATUS</h4><p style="font-size:11px;color:#e9d5ff;margin:4px 0 8px">Naik level untuk naik status. Bonus masuk ATK / DEF / HP.</p><div id="statusListBox"></div></div>
+<div class="card1" style="border-color:#facc15"><div style="display:flex;justify-content:space-between;align-items:center"><h4>🏆 RANKING LEVEL TOP 10</h4><button class="btn-small gold" style="width:auto;padding:8px 12px;margin:0" onclick="loadRanking()">🔄 REFRESH</button></div><p style="font-size:11px;color:#fde68a;margin:5px 0 10px">Level paling tinggi di atas. Login untuk masuk ranking.</p><div id="rankList"><p style="font-size:13px;color:#e2e8f0">⏳ Loading ranking...</p></div></div>
+<div class="card1"><h4>💎 CRYSTAL + 🧱 MATERIAL</h4><p id="crystalDetail" style="font-size:13px;margin-top:6px;line-height:1.7"></p><p id="matDetail" style="font-size:13px;line-height:1.7"></p></div>
+<div class="card1"><h4>🆕 ITEM BARU v1.9</h4><p style="font-size:13px;line-height:1.7;margin-top:6px">🦄 Beg Unicorn Pelangi - RM 250k - +100 ATK / +100 DEF<br>🎒 Beg Tentera - RM 250k - +100 Energy / +100 HP<br>💍 Cincin Emas Naga - Craft Merah x1000 + Biru x1000<br>⚔️ Pedang Berapi - Icon baru + Boleh +20<br>🧪 Potion HP - RM 500 - Pulih 50% HP<br>🏅 Status ikut Level - Bonus ATK / DEF / HP<br>💜 Set Ungu Damascus - Baju+Topi+Kasut = +300 ATK / +300 DEF / +1000 HP<br>💰 Semua item inventory boleh jual balik 50% harga asal</p></div>
+<div class="card1"><h4>⚡ CARA MAIN v1.9</h4><p style="font-size:13px;line-height:1.7;margin-top:6px">1. Claim Daily kat atas dulu<br>2. Misi + Dungeon cooldown 2 minit<br>3. Save auto masuk Firebase ☁️<br>4. Naik Level untuk naik Ranking 🏆<br>5. Chibi lelaki / perempuan ikut watak dipilih</p></div></div>
+<div id="pg-misi" class="page"><div class="section-title">🛠️ KERJA HARIAN</div><div id="kerjaList"></div><div class="section-title">🎯 MISI LEVEL - BOLEH ULANG! 🔁</div><p style="font-size:12px;color:#fde68a;margin:-4px 2px 10px;text-shadow:0 1px 3px #000">Lepas CLAIM, tunggu 2 minit, boleh buat lagi.</p><div id="misiList"></div></div>
+<div id="pg-dungeon" class="page"><div class="section-title">👹 DUNGEON - COOLDOWN 2 MINIT ⏳</div><p style="font-size:12px;color:#fca5a5;margin:-4px 2px 10px;text-shadow:0 1px 3px #000">Lepas menang / kalah, Dungeon tu cooldown 2 minit.</p><div id="dungeonList"></div><div class="card1"><p style="font-size:12px;color:#e2e8f0;line-height:1.6">💡 Tip: Hutan=Kayu, Gua=Batu, Pantai=Kulit, Gunung=Timah, Istana=Emas.</p></div></div>
+<div id="pg-upgrade" class="page"><div class="section-title">💍 CRAFT RARE ITEM</div><div id="craftList"></div><div class="section-title">👑 COMBINE LEGEND ✨✨</div><div id="legendList"></div><div class="section-title">💎 UPGRADE</div><div id="upgradeList"></div></div>
+<div id="pg-shop" class="page"><div class="section-title">🛍️ SHOP</div>
+<div class="card1"><div class="card1-head"><div><h4>⚡ Energy</h4><p id="mechEnergy">0 / 100</p></div><span class="pill">⚡</span></div><div class="row3" style="margin-top:8px"><button class="btn-small blue" onclick="buyEnergy(20,50)">+20 • RM 50</button><button class="btn-small blue" onclick="buyEnergy(50,100)">+50 • RM 100</button><button class="btn-small green" onclick="buyEnergy(999,180)">FULL • RM 180</button></div></div>
+<div class="card1"><div class="card1-head"><div><h4>💎 Beli Crystal</h4><p>Kalau malas farming</p></div><span class="pill">💎</span></div><div class="row3" style="margin-top:8px"><button class="btn-small purple" onclick="buyCrystal('blue')">🔵 Biru RM 200</button><button class="btn-small green" onclick="buyCrystal('green')">🟢 Hijau RM 200</button><button class="btn-small orange" onclick="buyCrystal('red')">🔴 Merah RM 200</button></div></div>
+<div class="card1" style="border-color:#ff3b3b"><div class="card1-head"><div><h4>🧪 Potion HP</h4><p>Pulih 50% HP • Simpan dalam Inventory, klik untuk minum</p><p id="potionCount" style="color:#facc15;font-weight:900">Ada: 0</p></div><span class="pill">🧪</span></div><button class="btn btn-red" style="margin-top:10px" onclick="buyPotion()">BELI POTION • RM 500</button></div>
+<div class="section-title">⚔️ BARANG</div><div class="grid2" id="shopGrid"></div></div>
+<div id="pg-profil" class="page"><div class="section-title">👤 PROFILE</div>
+<div class="card1"><h4 id="profName">Don77</h4><p id="profDetail" style="font-size:13px;color:#e2e8f0;margin-top:6px;line-height:1.6"></p></div>
+<div class="card1" style="border-color:#a855f7"><h4>🧍 EQUIP SLOT CHIBI</h4><p style="font-size:12px;color:#e2e8f0;margin:4px 0">Klik slot menyala untuk unequip. Armor tukar glow chibi.</p><div id="equipSlots"></div></div>
+<div class="card1" style="border-color:#facc15"><h4>📦 INVENTORY SAYA</h4><p style="font-size:12px;color:#e2e8f0;margin:4px 0 8px">Klik item 50x50 untuk USE / EQUIP. Border hijau = tengah pakai. Scroll bawah untuk JUAL 50%.</p><div id="inventoryBox" style="font-size:13px;line-height:1.8"></div></div>
+<div class="card1" style="border-color:#00ff88"><h4>⭐ STAT POINT: <span id="statPoint" style="color:#00ff88">0</span></h4><p style="font-size:12px;color:#e2e8f0;margin:4px 0 10px">Taip berapa Point nak guna, tekan CONFIRM.</p><div id="statInputs"></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin:8px 0"><span>Jumlah guna:</span><span id="statTotal">0</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin:0 0 10px"><span>Baki lepas agih:</span><span id="statLeft">0</span></div>
+<div class="row2"><button class="btn btn-purple" onclick="confirmStats()">✅ CONFIRM AGIH STAT</button><button class="btn btn-dark" onclick="resetStatInputs()">🔄 RESET TAIP</button></div></div></div>
+<div id="pg-event" class="page"><div class="section-title">🔥 EVENT NAGA MERAH DAMASCUS</div>
+<div class="event-board"><img src="https://i.imgur.com/ox4Xwaf.jpeg" alt="Top 5 Damage"><div class="event-overlay"><div id="eventTopList"><p>⏳ Loading TOP 5...</p></div></div></div>
+<div class="card1" style="border-color:#ff3b3b;text-align:center"><h3>🐉 NAGA MERAH - HP ♾️ UNLIMITED</h3><p style="font-size:12px;margin-top:4px">Naga tak mati. Kira Total Damage je!</p><p id="eventTimer" style="font-size:18px;font-weight:900;color:#facc15;margin-top:6px">⏳ 8:00:00</p><p id="eventMyInfo" style="font-size:13px;margin-top:6px;line-height:1.6"></p><button class="btn btn-gold" id="eventClaimBtn" style="display:none;margin-top:10px" onclick="claimEventReward()">🎁 CLAIM HADIAH TOP 3</button></div>
+<div class="section-title">👑 EVENT RAJA KERJA GANU</div>
+<div class="event-board"><img src="https://i.imgur.com/Xm0RxNr.png" loading="lazy" alt="Top 5 Raja Kerja"><div class="event-overlay"><div id="workTopList"><p>⏳ Loading TOP 5...</p></div></div></div>
+<div class="card1" style="border-color:#facc15"><h4>👑 Kerja Awak Malam Ni</h4><p id="workMyInfo" style="font-size:13px;line-height:1.7;margin-top:6px">⏳ Loading...</p><button id="workClaimBtn" class="btn btn-gold" style="margin-top:10px;display:none" onclick="claimWorkReward()">🎁 CLAIM HADIAH TOP 3</button></div>
+<div class="card1"><h4>📜 Cara Main Raja Kerja</h4><p style="font-size:12px;line-height:1.7;margin-top:6px">1. Event buka 8PM - 4AM<br>2. Buat apa-apa kerja kat page Misi<br>3. 1 kerja siap = 1 point 👑<br>4. Kerja siap luar masa event tak kira<br>5. Paling banyak kerja menang<br>6. Top 3 dapat Duit + Crystal Biru<br>🥇 RM30,000 + 50 Crystal<br>🥈 RM20,000 + 30 Crystal<br>🥉 RM10,000 + 15 Crystal</p></div>
+<button class="btn btn-dark" onclick="exitEvent()">⬅️ EXIT - BALIK HOME</button><div style="height:100px"></div></div>
 
-<div class="box no-print">
-<input id="namaKedai" placeholder="Nama Kedai Awak" oninput="saveKedai()">
-<input id="telKedai" placeholder="Tel Kedai" oninput="saveKedai()">
-</div>
-
-<h3 class="no-print">👆 Senarai Harga</h3>
-<div id="list" class="grid no-print"></div>
-
-<div class="box">
-<div id="billArea">
-<div style="text-align:center"><h2 id="namaKedaiPrint" style="margin:0">KEDAI PRINTING SAYA</h2><p id="telKedaiPrint" style="margin:4px">Tel: -</p><hr></div>
-
-<div class="no-print" style="background:#fffde7;padding:12px;border-radius:12px;border:1px dashed #999">
-<h3 style="margin-top:0">🧾 Bil Untuk Company</h3>
-<input id="companyNama" list="companyList" placeholder="Nama Company / Customer">
-<datalist id="companyList"></datalist>
-<input id="companyDetail" placeholder="Tel / Alamat Company">
-<input id="noBilInput">
-</div>
-
-<div id="companyPreview" style="display:none;border:1px solid #000;padding:10px;margin:10px 0"><b>BIL KEPADA:</b><br><span id="prevCompanyNama"></span><br><span id="prevCompanyDetail"></span><br><span id="prevNoBil"></span></div>
-
-<table><thead><tr><th>Barang</th><th>Qty</th><th>Harga</th><th>Jumlah</th><th class="no-print"></th></tr></thead><tbody id="cartBody"></tbody></table>
-
-<div class="totalBox"><h2 style="margin:0">TOTAL: RM <span id="total">0.00</span></h2>
-<div class="no-print" style="margin-top:8px;font-size:14px">Bayar: RM <input id="bayar" type="number" inputmode="decimal" oninput="kira()" style="width:90px;padding:8px;border-radius:8px;border:none;text-align:center;display:inline"> | Baki: RM <span id="baki">0.00</span></div></div>
-<div style="text-align:center;font-size:12px;color:#888;margin-top:8px" id="billFooter">Terima Kasih Kerana Berurusan Dengan Kami ❤️</div>
-</div>
-
-<div class="billImgBtns no-print">
-<button onclick="saveAsImage('png')" style="background:#00a651;color:#fff">📸 SAVE PNG</button>
-<button onclick="saveAsImage('jpeg')" style="background:#ff8800;color:#fff">📸 SAVE JPG</button>
-</div>
-<p class="no-print" style="font-size:12px;text-align:center;color:#888">Saiz gambar auto ikut qty - sikit barang = pendek, banyak barang = panjang</p>
-
-<div class="no-print" style="text-align:center;margin-top:12px">
-<button onclick="toggleReport()" style="background:#000;color:#ffcc00;width:100%">📊 TENGOK SALES REPORT</button>
-</div>
-
-<div id="reportBox" class="no-print">
-<h3 style="margin-top:0;text-align:center">📊 SALES REPORT</h3>
-<div class="tabRow">
-<button id="btnToday" class="tabBtn active" onclick="showTab('today')">TODAY</button>
-<button id="btnMonthly" class="tabBtn" onclick="showTab('monthly')">MONTHLY</button>
-</div>
-<div id="todayView">
-<p>Tarikh: <b id="tarikhToday"></b></p>
-<h2 style="text-align:center">Total Jualan Hari Ni<br>RM <span id="todayTotal">0.00</span></h2>
-<p style="font-size:12px;color:#666">Barang yang terjual hari ni (ikut harga jual):</p>
-<table><thead><tr><th>Barang</th><th>Qty</th><th>Harga Jual</th><th>Total</th></tr></thead><tbody id="todayList"></tbody></table>
-<p id="todayEmpty" style="text-align:center;color:#888">Belum ada jualan hari ni. Tekan SIMPAN BIL kat bawah bil lepas jual.</p>
-</div>
-<div id="monthlyView" style="display:none">
-<p>Bulan: <b id="bulanMonthly"></b></p>
-<h2 style="text-align:center">Total Jualan Bulan Ni<br>RM <span id="monthTotal">0.00</span></h2>
-<p style="font-size:12px;color:#666">Jualan ikut hari:</p>
-<table><thead><tr><th>Tarikh</th><th>Bil</th><th>Total Jual</th></tr></thead><tbody id="monthList"></tbody></table>
-<p id="monthEmpty" style="text-align:center;color:#888">Belum ada jualan bulan ni.</p>
-<br>
-<h3>Top Barang Bulan Ni</h3>
-<table><thead><tr><th>Barang</th><th>Qty</th><th>Total Jual</th></tr></thead><tbody id="monthTop"></tbody></table>
-</div>
-<br>
-<button onclick="tutupJualan()" style="background:#00a651;color:#fff;width:100%">✅ SIMPAN BIL NI KE REPORT</button><br><br>
-<button onclick="clearReport()" style="background:#eee;color:#000;width:100%">Reset Semua Report</button>
-</div>
-</div>
-
-<div class="sticky no-print">
-<button class="btn-merah" onclick="clearBil()">PADAM BIL</button>
-<button class="btn-biru" onclick="printBil()">🖨️ PDF / PRINT BIL</button>
-</div>
-
+<button id="eventHudBtn" onclick="openEventPage()">🔥<br>EVENT<br><span style="font-size:9px">NAGA</span></button>
+<button id="hitBtn" style="display:none" onclick="hitNaga()">👊 PUKUL<small id="hitBtnSub">5/5 Tinggal</small></button>
+<div class="tabs"><div class="tab active" onclick="show('home',this)"><span>🏠</span>Home</div><div class="tab" onclick="show('misi',this)"><span>🎯</span>Misi</div><div class="tab" onclick="show('dungeon',this)"><span>👹</span>Dungeon</div><div class="tab" onclick="show('upgrade',this)"><span>💎</span>Upgrade</div><div class="tab" onclick="show('shop',this)"><span>🛍️</span>Shop</div><div class="tab" onclick="show('profil',this)"><span>👤</span>Profil</div></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="monsterModal" onclick="if(event.target===this)closeMonster()"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 id="monTitle">👹 MONSTER</h3><button class="icon-btn" onclick="closeMonster()">✕</button></div><div id="monBody" style="margin-top:12px;line-height:1.7;font-size:13px"></div><div class="row2" style="margin-top:12px"><button class="btn btn-red" id="monEnterBtn">⚔️ MASUK JUGA</button><button class="btn btn-dark" onclick="closeMonster()">✕ TUTUP</button></div></div></div>
+<div class="modal" id="reviveModal"><div class="modal-box" style="text-align:center"><h2>💀 AWAK DAH MATI!</h2><p style="font-size:13px;color:#fca5a5;margin:8px 0">HP 0! Nak revive ke give up?</p><p id="reviveInfo" style="font-size:13px;line-height:1.7"></p><button class="btn btn-green" onclick="doRevive('money')">💰 REVIVE PAKAI DUIT</button><button class="btn btn-blue" style="margin-top:8px" onclick="doRevive('crystal')">💎 REVIVE PAKAI 1 CRYSTAL BIRU</button><button class="btn btn-dark" style="margin-top:8px" onclick="giveUp()">🏳️ GIVE UP</button></div></div>
+<div class="modal" id="settingsModal" onclick="if(event.target===this)closeSettings()"><div class="modal-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3>⚙️ SETTING</h3><button class="icon-btn" onclick="closeSettings()">✕</button></div><p style="font-size:12px;color:#9fc6d8;margin:8px 0 14px">GanuQuest v1.9 RANKING ☁️</p>
+<div class="section-title">?? MODE PAPARAN</div><div class="mode-btns" id="modeBtns"><button onclick="setMode('auto')">🔄 AUTO</button><button onclick="setMode('phone')">📱 PHONE</button><button onclick="setMode('tablet')">📱 TABLET</button><button onclick="setMode('pc')">🖥️ PC</button></div><p style="font-size:11px;color:#9fc6d8;margin:-4px 0 12px" id="modeInfo">Auto</p>
+<div class="set-row"><div><b>⛶ Fullscreen</b></div><button class="btn-small blue" style="width:auto;padding:9px 14px;margin:0" id="fsBtn" onclick="toggleFullscreen()">OFF</button></div>
+<div class="set-row"><div><b>🔊 Bunyi</b></div><button class="btn-small green" style="width:auto;padding:9px 14px;margin:0" id="soundBtn" onclick="toggleSound()">ON 🔊</button></div>
+<div class="set-row"><div><b>🔊 Test Bunyi</b></div><button class="btn-small blue" style="width:auto;padding:9px 14px;margin:0" onclick="playMoney()">TEST 🔔</button></div>
+<div class="section-title">👤 NAMA</div><input type="text" id="setName" maxlength="12"><button class="btn btn-purple" onclick="saveName()">SIMPAN NAMA</button>
+<div class="section-title">⚠️ BAHAYA</div><button class="btn btn-dark" onclick="resetGame()">🗑️ RESET GAME</button><button class="btn btn-dark" style="margin-top:8px" onclick="closeSettings()">TUTUP</button></div></div>
 <script>
-let barang = JSON.parse(localStorage.getItem('barangPrint')||'null');
-if(!barang){ barang=[{nama:'Print Hitam Putih A4',jual:0.50,kos:0.15,img:''},{nama:'Print Warna A4',jual:1.50,kos:0.60,img:''},{nama:'Photostat A4',jual:0.20,kos:0.08,img:''},{nama:'Print Gambar 4R',jual:2.00,kos:0.80,img:''},{nama:'Print Sticker A4',jual:4.00,kos:1.50,img:''},{nama:'Laminate A4',jual:3.00,kos:1.00,img:''},{nama:'Duti Setem RM10',jual:11.00,kos:10.00,img:''}]; save(); }
-let cart=[];
-let sales = JSON.parse(localStorage.getItem('salesHistory')||'[]');
-let companySaved = JSON.parse(localStorage.getItem('companySaved')||'[]');
-document.getElementById('namaKedai').value=localStorage.getItem('namaKedai')||'';
-document.getElementById('telKedai').value=localStorage.getItem('telKedai')||'';
-document.getElementById('noBilInput').value='BIL-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.floor(Math.random()*900+100);
-function todayStr(){ return new Date().toISOString().slice(0,10); }
-function save(){localStorage.setItem('barangPrint',JSON.stringify(barang));}
-function saveKedai(){localStorage.setItem('namaKedai',document.getElementById('namaKedai').value);localStorage.setItem('telKedai',document.getElementById('telKedai').value);}
-function saveSales(){localStorage.setItem('salesHistory',JSON.stringify(sales));}
-function renderCompanyList(){let d=document.getElementById('companyList');d.innerHTML='';companySaved.forEach(c=>{d.innerHTML+=`<option value="${c.nama}">`;});}
-function saveCompanyInput(){let n=document.getElementById('companyNama').value.trim();if(n.length>3 && !companySaved.find(c=>c.nama===n)){companySaved.push({nama:n});localStorage.setItem('companySaved',JSON.stringify(companySaved));renderCompanyList();}}
-function toggleReport(){let r=document.getElementById('reportBox');r.style.display=r.style.display=='block'?'none':'block';renderReport();}
-function showTab(t){document.getElementById('todayView').style.display=t=='today'?'block':'none';document.getElementById('monthlyView').style.display=t=='monthly'?'block':'none';document.getElementById('btnToday').classList.toggle('active',t=='today');document.getElementById('btnMonthly').classList.toggle('active',t=='monthly');renderReport();}
-function deleteItem(i){if(confirm('Betul nak DELETE "'+barang[i].nama+'"?')){barang.splice(i,1);save();render();}}
-function renderReport(){
- let today = todayStr();
- let month = today.slice(0,7);
- document.getElementById('tarikhToday').innerText=new Date().toLocaleDateString('ms-MY');
- document.getElementById('bulanMonthly').innerText=new Date().toLocaleDateString('ms-MY',{month:'long',year:'numeric'});
- let todaySales = sales.filter(s=>s.date==today);
- let agg={}; let todayTotal=0;
- todaySales.forEach(s=>{ todayTotal+=s.total; s.items.forEach(it=>{ if(!agg[it.nama]) agg[it.nama]={qty:0,jual:it.jual,total:0}; agg[it.nama].qty+=it.qty; agg[it.nama].total+=it.jual*it.qty; }); });
- document.getElementById('todayTotal').innerText=todayTotal.toFixed(2);
- let tl=document.getElementById('todayList'); tl.innerHTML='';
- Object.keys(agg).forEach(k=>{ tl.innerHTML+=`<tr><td>${k}</td><td>${agg[k].qty}</td><td>RM ${agg[k].jual.toFixed(2)}</td><td>RM ${agg[k].total.toFixed(2)}</td></tr>`; });
- document.getElementById('todayEmpty').style.display=Object.keys(agg).length?'none':'block';
- let monthSales = sales.filter(s=>s.date.startsWith(month));
- let monthTotal=0; let byDay={}; let topAgg={};
- monthSales.forEach(s=>{ monthTotal+=s.total; if(!byDay[s.date]) byDay[s.date]={bil:0,total:0}; byDay[s.date].bil++; byDay[s.date].total+=s.total; s.items.forEach(it=>{ if(!topAgg[it.nama]) topAgg[it.nama]={qty:0,total:0}; topAgg[it.nama].qty+=it.qty; topAgg[it.nama].total+=it.jual*it.qty; }); });
- document.getElementById('monthTotal').innerText=monthTotal.toFixed(2);
- let ml=document.getElementById('monthList'); ml.innerHTML='';
- Object.keys(byDay).sort().reverse().forEach(d=>{ ml.innerHTML+=`<tr><td>${d}</td><td>${byDay[d].bil}</td><td>RM ${byDay[d].total.toFixed(2)}</td></tr>`; });
- document.getElementById('monthEmpty').style.display=Object.keys(byDay).length?'none':'block';
- let mt=document.getElementById('monthTop'); mt.innerHTML='';
- Object.keys(topAgg).sort((a,b)=>topAgg[b].total-topAgg[a].total).forEach(k=>{ mt.innerHTML+=`<tr><td>${k}</td><td>${topAgg[k].qty}</td><td>RM ${topAgg[k].total.toFixed(2)}</td></tr>`; });
-}
+let S=JSON.parse(localStorage.getItem('ganuQuestV11')||'null')||{user:'Don77',char:'',money:800,energy:90,energyMax:100,attack:10,hpMax:100,hp:100,defMax:100,def:100,luck:0,xp:0,win:0,statPoints:0,levelClaimed:1,potions:0,crystals:{blue:1,green:0,red:0},materials:{kayu:0,batu:0,kulit:0,timah:0,emas:0},items:[],equipped:{weapon:'',shield:'',helmet:'',armor:'',shoes:'',bag:'',ring:''},weaponLevels:{},jobCount:0,dunCount:0,misiCount:{},misiCooldown:{},dunCooldown:{},misiReady:-1,lastDaily:0,dailyStreak:0,settings:{mode:'auto',sound:true}};
+if(!S.materials)S.materials={kayu:0,batu:0,kulit:0,timah:0,emas:0};if(!S.misiCount)S.misiCount={};if(!S.misiCooldown)S.misiCooldown={};if(!S.dunCooldown)S.dunCooldown={};if(!S.settings)S.settings={mode:'auto',sound:true};if(!S.crystals)S.crystals={blue:0,green:0,red:0};if(!S.equipped)S.equipped={weapon:'',shield:'',helmet:'',armor:'',shoes:'',bag:'',ring:''};if(!S.weaponLevels)S.weaponLevels={};if(!S.items)S.items=[];if(S.potions===undefined)S.potions=0;
+if(!S.equipped.bag)S.equipped.bag='';if(!S.equipped.ring)S.equipped.ring='';if(!S.equipped.shoes)S.equipped.shoes='';if(!S.equipped.helmet)S.equipped.helmet='';if(!S.equipped.armor)S.equipped.armor='';
+let statDraft={attack:0,hp:0,energy:0,def:0,luck:0};
+// FIX SCROLL: simpan scroll kotak JUAL
+let _savedSellScroll=0; let _savedPageScroll=0;
+let weapons=[
+{id:'PedangKayu',name:'Pedang Kayu',price:0,emoji:'🪵',atk:3,desc:'Pedang asas',cat:'WEAPON',rare:'BIASA'},
+{id:'PedangBesi',name:'Pedang Besi',price:800,emoji:'⚔️',atk:8,desc:'+8 Attack',cat:'WEAPON',rare:'BIASA'},
+{id:'PedangGanu',name:'Pedang Ganu',price:1800,emoji:'🗡️',atk:15,desc:'+15 Attack',cat:'WEAPON',rare:'RARE'},
+{id:'PedangApi',name:'Pedang Berapi',price:3500,img:'https://i.imgur.com/AAv6nYl.png',atk:25,desc:'+25 Attack • Boleh +20',cat:'WEAPON',rare:'RARE',maxUp:20,upAtk:10},
+{id:'PerisaiKayu',name:'Perisai Kayu',price:600,emoji:'🛡️',atk:0,def:15,desc:'+15 Defense',cat:'ARMOR',rare:'BIASA'},
+{id:'PerisaiBesi',name:'Perisai Besi',price:1500,emoji:'🛡️',atk:0,def:30,desc:'+30 Defense',cat:'ARMOR',rare:'RARE'},
+{id:'TopiJerami',name:'Topi Jerami',price:300,emoji:'🎩',atk:0,def:5,hp:20,desc:'+5 DEF +20 HP',cat:'ARMOR',rare:'BIASA'},
+{id:'ArmorKulit',name:'Armor Kulit',price:1200,emoji:'🥋',atk:0,def:20,hp:40,desc:'+20 DEF +40 HP',cat:'ARMOR',rare:'RARE'},
+{id:'PedangLegend',name:'Pedang Legend Ganu',price:999999,emoji:'👑',atk:50,desc:'LEGEND +50 Attack',cat:'WEAPON',rare:'LEGEND'},
+{id:'ArmorLegend',name:'Armor Legend Ganu',price:999999,emoji:'👑',atk:0,def:50,hp:100,desc:'LEGEND +50 DEF +100 HP',cat:'ARMOR',rare:'LEGEND'},
+{id:'BegUnicorn',name:'Beg Unicorn Pelangi',price:250000,img:'https://i.imgur.com/6n7xixw.png',atk:100,def:100,desc:'+100 ATK +100 DEF • Boleh +20',cat:'BAG',rare:'LEGEND',maxUp:20,upAtk:10,upDef:10},
+{id:'BegTentera',name:'Beg Tentera',price:250000,img:'https://i.imgur.com/hq8i1OJ.png',energy:100,hp:100,desc:'+100 Energy +100 HP • Boleh +20',cat:'BAG',rare:'LEGEND',maxUp:20,upEnergy:10,upHp:10},
+{id:'CincinNaga',name:'Cincin Emas Naga',price:999999,img:'https://i.imgur.com/ZbzsasS.png',atk:150,def:150,hp:100,desc:'+150 ATK +150 DEF +100 HP • Craft • Boleh +20',cat:'RING',rare:'LEGEND',maxUp:20,upAtk:10,upDef:10,upHp:10},
+{id:'PedangDuoDamascus',name:'Pedang Duo Damascus',price:150000,img:'https://i.imgur.com/1W9tvud.png',atk:200,desc:'+200 Attack • Boleh +20',cat:'WEAPON',rare:'LEGEND',maxUp:20,upAtk:10},
+{id:'PedangUnguDamascus',name:'Pedang Ungu Damascus',price:150000,img:'https://i.imgur.com/neHowuh.png',atk:200,desc:'+200 Attack • Boleh +20',cat:'WEAPON',rare:'LEGEND',maxUp:20,upAtk:10},
+{id:'PedangHijauDamascus',name:'Pedang Hijau Damascus',price:150000,img:'https://i.imgur.com/x38x6yK.png',atk:200,desc:'+200 Attack • Boleh +20',cat:'WEAPON',rare:'LEGEND',maxUp:20,upAtk:10},
+{id:'PedangRajaDamascus',name:'Pedang Raja Damascus',price:150000,img:'https://i.imgur.com/4WdtZda.png',atk:200,desc:'+200 Attack • Boleh +20',cat:'WEAPON',rare:'LEGEND',maxUp:20,upAtk:10},
+{id:'PedangApiDamascus',name:'Pedang Api Damascus',price:150000,img:'https://i.imgur.com/jzwgoaq.png',atk:200,desc:'+200 Attack • Boleh +20',cat:'WEAPON',rare:'LEGEND',maxUp:20,upAtk:10},
+{id:'BajuUnguDamascus',name:'Baju Ungu Damascus',price:150000,img:'https://i.imgur.com/1TgsBZx.png',atk:0,def:200,desc:'+200 Defense • Boleh +20 • Set Ungu',cat:'ARMOR',rare:'LEGEND',maxUp:20,upDef:10},
+{id:'TopiUnguDamascus',name:'Topi Ungu Damascus',price:150000,img:'https://i.imgur.com/erN1aqh.png',atk:0,def:200,desc:'+200 Defense • Boleh +20 • Set Ungu',cat:'ARMOR',rare:'LEGEND',maxUp:20,upDef:10},
+{id:'KasutUnguDamascus',name:'Kasut Ungu Damascus',price:150000,img:'https://i.imgur.com/HjPHepn.png',atk:0,def:200,desc:'+200 Defense • Boleh +20 • Set Ungu',cat:'ARMOR',rare:'LEGEND',maxUp:20,upDef:10}
+];
+let jobs=[{name:'Potong Kayu',time:30,rm:120,xp:8,energy:5,emoji:'🪓'},{name:'Tangkap Ikan',time:45,rm:160,xp:10,energy:7,emoji:'🎣'},{name:'Kumpul Herba',time:60,rm:200,xp:12,energy:8,emoji:'🌿'},{name:'Hantar Barang Kampung',time:90,rm:300,xp:15,energy:10,emoji:'🛵'}];
+let missions=[{name:'Misi 1: Latihan Kampung',level:1,sec:60,energy:8,xp:20,rm:2000,emoji:'🎯',rewardText:'20 XP + RM 2000 + 🪵 Kayu x20',give:{kayu:20}},{name:'Misi 2: Buru Hantu Raya',level:5,sec:90,energy:10,xp:40,rm:4000,emoji:'👻',rewardText:'40 XP + RM 4000 + 🪨 Batu x20 + 🪵 Kayu x20',give:{batu:20,kayu:20}},{name:'Misi 3: Buru Naga Kecik',level:10,sec:120,energy:12,xp:60,rm:7000,emoji:'🐲',rewardText:'60 XP + RM 7000 + 🐲 Kulit x20 + 🪨 Batu x20',give:{kulit:20,batu:20}},{name:'Misi 4: Lawan Jin Api',level:20,sec:150,energy:15,xp:90,rm:12000,emoji:'🔥',rewardText:'90 XP + RM 12000 + 🥫 Timah x20 + 🐲 Kulit x20',give:{timah:20,kulit:20}},{name:'Misi 5: Raja Jin Terakhir',level:30,sec:180,energy:20,xp:130,rm:20000,emoji:'👑',rewardText:'130 XP + RM 20000 + 🥇 Emas x20 + 🥫 Timah x20',give:{emas:20,timah:20}}];
+let dungeons=[{place:'Hutan Gelap',monster:'Hantu Raya',sec:60,energy:10,win:2000,xp:50,emoji:'🌲',mAtk:35,mDef:60,mHp:8000,crystal:'blue',crystalAmt:20,mat:'kayu',matAmt:20},{place:'Gua Gelap',monster:'Naga Kecik',sec:90,energy:12,win:4000,xp:80,emoji:'🕳️',mAtk:50,mDef:120,mHp:15000,crystal:'green',crystalAmt:20,mat:'batu',matAmt:20},{place:'Pantai Hantu',monster:'Duyung Jahat',sec:120,energy:15,win:7000,xp:120,emoji:'🏖️',mAtk:70,mDef:180,mHp:25000,crystal:'blue',crystalAmt:20,mat:'kulit',matAmt:20},{place:'Gunung Berapi',monster:'Jin Api',sec:150,energy:18,win:12000,xp:180,emoji:'⛰️',mAtk:95,mDef:240,mHp:40000,crystal:'red',crystalAmt:20,mat:'timah',matAmt:20},{place:'Istana Lama',monster:'Raja Jin',sec:180,energy:22,win:20000,xp:300,emoji:'🏯',mAtk:125,mDef:300,mHp:60000,crystal:'red',crystalAmt:20,mat:'emas',matAmt:20},{place:'Sarang Naga',monster:'Dragon Slayer',sec:240,energy:25,win:35000,xp:200,emoji:'🐉',mAtk:160,mDef:380,mHp:90000,crystal:'red',crystalAmt:20,mat:'emas',matAmt:20}];
+let legends=[{id:'PedangLegend',name:'Pedang Legend Ganu',emoji:'⚔️👑',need:{kayu:5,batu:3,timah:2,emas:1},crystal:'red',crystalAmt:5,desc:'Attack +50 • Glowing Emas'},{id:'ArmorLegend',name:'Armor Legend Ganu',emoji:'🛡️👑',need:{kulit:5,batu:3,timah:2,emas:1},crystal:'green',crystalAmt:5,desc:'Defense +50 • HP +100 • Glowing Emas'}];
+let jobEnd=0,jobInterval=null,busy=false,busyType='',dunEnd=0,dunInt=null,curDun=null,curDunIdx=-1,monHp=0,monMaxHp=0,reviveCount=0,misiEnd=0,misiInt=null,curMisiIdx=-1,audioCtx=null;
+function ensureAudio(){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();}
+function tone(f,d,t,v,delay,slide){if(!S.settings.sound)return;ensureAudio();if(!audioCtx)return;let tm=audioCtx.currentTime+(delay||0);let o=audioCtx.createOscillator();let g=audioCtx.createGain();o.type=t||'sine';o.frequency.setValueAtTime(f,tm);if(slide)o.frequency.exponentialRampToValueAtTime(slide,tm+d);g.gain.setValueAtTime(0.0001,tm);g.gain.exponentialRampToValueAtTime(v||0.15,tm+0.01);g.gain.exponentialRampToValueAtTime(0.0001,tm+d);o.connect(g);g.connect(audioCtx.destination);o.start(tm);o.stop(tm+d+0.05);}
+function playMoney(){tone(880,0.12,'sine',0.18,0);tone(1320,0.18,'sine',0.18,0.1);}
+function playJob(){tone(660,0.15,'sine',0.18,0);tone(880,0.2,'sine',0.15,0.12);}
+function playHit(){tone(180,0.08,'square',0.08,0,80);}
+function playDead(){tone(200,0.4,'sawtooth',0.15,0,50);}
+function playRevive(){tone(520,0.15,'sine',0.18,0);tone(780,0.2,'sine',0.18,0.12);tone(1040,0.25,'sine',0.18,0.24);}
+function save(){S.hp=Math.min(S.hp,totalHpMax());S.def=Math.min(S.def,totalDefMax());checkLevel();localStorage.setItem('ganuQuestV11',JSON.stringify(S));render();}
+function checkLevel(){let lvl=1+Math.floor(S.xp/100);if(lvl>S.levelClaimed){let gain=(lvl-S.levelClaimed)*10;S.statPoints+=gain;S.levelClaimed=lvl;setTimeout(()=>{toast('🎉 NAIK LEVEL '+lvl+'! +'+gain+' STAT POINT!');playMoney();},500);}}
+let toastTimer=null;function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',3500);}
+function fmt(n){return 'RM '+n.toLocaleString('en-MY');}
+function fmtTime(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function curLevel(){return 1+Math.floor(S.xp/100);}
+function itemIcon(w,cls){if(w.img)return `<img src="${w.img}" class="${cls||'item-img'}">`;return `<span>${w.emoji}</span>`;}
+function bonusStat(id,field){let w=weapons.find(x=>x.id===id);if(!w)return 0;let l=S.weaponLevels[id]||0;let base=w[field]||0;let up=0;if(field==='atk')up=w.maxUp?(w.upAtk||0)*l:3*l;if(field==='def')up=(w.upDef||0)*l;if(field==='hp')up=(w.upHp||0)*l;if(field==='energy')up=(w.upEnergy||0)*l;return base+up;}
+function setUngu(){let e=Object.values(S.equipped);return ['BajuUnguDamascus','TopiUnguDamascus','KasutUnguDamascus'].every(id=>e.includes(id));}
+function totalAtk(){let b=S.attack;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'atk');});if(setUngu())b+=300;return b;}
+function totalDefMax(){let b=S.defMax;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'def');});if(setUngu())b+=300;return b;}
+function totalHpMax(){let b=S.hpMax;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'hp');});if(setUngu())b+=1000;return b;}
+function totalEnergyMax(){let b=S.energyMax;Object.values(S.equipped).forEach(id=>{if(id)b+=bonusStat(id,'energy');});return b;}
+function applyMode(){let m=S.settings.mode,eff=m;if(m==='auto'){let w=window.innerWidth;eff=w<600?'phone':w<1000?'tablet':'pc';}document.body.classList.remove('mode-phone','mode-tablet','mode-pc');document.body.classList.add('mode-'+eff);let tabs=document.querySelector('.tabs');if(tabs)tabs.style.maxWidth=(eff==='phone'?'480px':eff==='tablet'?'800px':'1150px');let info=document.getElementById('modeInfo');if(info)info.textContent=m==='auto'?'Auto: '+eff.toUpperCase()+' ('+window.innerWidth+'px)':'Manual: '+m.toUpperCase();document.querySelectorAll('#modeBtns button').forEach(b=>{let v=b.textContent.includes('AUTO')?'auto':b.textContent.includes('PHONE')?'phone':b.textContent.includes('TABLET')?'tablet':'pc';b.classList.toggle('on',v===m);});}
+function setMode(m){S.settings.mode=m;save();applyMode();toast('📱 Mode: '+m.toUpperCase());}
+function toggleSound(){S.settings.sound=!S.settings.sound;let b=document.getElementById('soundBtn');if(b){b.textContent=S.settings.sound?'ON 🔊':'OFF 🔇';b.className='btn-small '+(S.settings.sound?'green':'grey');}save();if(S.settings.sound)playMoney();}
+function toggleFullscreen(){if(!document.fullscreenElement){if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}else if(document.exitFullscreen)document.exitFullscreen();}
+function syncFs(){let b=document.getElementById('fsBtn');if(b){let on=!!document.fullscreenElement;b.textContent=on?'ON ⛶':'OFF';b.className='btn-small '+(on?'green':'blue');}}
+document.addEventListener('fullscreenchange',syncFs);
+function openSettings(){ensureAudio();document.getElementById('settingsModal').classList.add('open');document.getElementById('setName').value=S.user;applyMode();syncFs();let b=document.getElementById('soundBtn');if(b){b.textContent=S.settings.sound?'ON 🔊':'OFF 🔇';b.className='btn-small '+(S.settings.sound?'green':'grey');}}
+function closeSettings(){document.getElementById('settingsModal').classList.remove('open');}
+function saveName(){let n=document.getElementById('setName').value.trim();if(!n){toast('Nama tak boleh kosong!');return;}S.user=n;save();toast('Nama jadi '+n);closeSettings();}
+function totalCrystals(){return(S.crystals.blue||0)+(S.crystals.green||0)+(S.crystals.red||0);}
+function matName(k){return k==='kayu'?'🪵 Kayu':k==='batu'?'🪨 Batu':k==='kulit'?'🐲 Kulit':k==='timah'?'🥫 Timah':'🥇 Emas';}
+function canClaimDaily(){return Date.now()-S.lastDaily>=24*3600*1000;}
+function claimDaily(){if(!canClaimDaily()){toast('✅ Daily dah claim! Datang esok.');return;}let day=(S.dailyStreak%7)+1;S.dailyStreak++;S.lastDaily=Date.now();let rm=day>=7?1000:200,cry=day>=7?3:1;S.money+=rm;S.crystals.blue+=cry;if(day>=7)S.materials.emas+=2;playMoney();toast('🎁 DAILY HARI '+day+'! +'+fmt(rm)+' + '+cry+' Crystal Biru!');save();}
+function misiCooldownLeft(i){return Math.max(0,(S.misiCooldown[i]||0)-Date.now());}
+function dunCooldownLeft(i){return Math.max(0,(S.dunCooldown[i]||0)-Date.now());}
+function loadRanking(){let el=document.getElementById('rankList');if(el)el.innerHTML='<p style="font-size:13px;color:#e2e8f0">⏳ Loading ranking...</p>';}
+function startMisi(i){if(busy){toast('🔒 TENGAH KERJA / LAWAN / MISI NI!');return;}let m=missions[i];if(curLevel()<m.level){toast('🔒 Misi ni Level '+m.level+'+!');return;}if(misiCooldownLeft(i)>0){toast('⏳ Cooldown '+fmtTime(misiCooldownLeft(i)/1000));return;}if(S.energy<m.energy){toast('⚡ Energy tak cukup!');return;}S.energy-=m.energy;busy=true;busyType='misi';curMisiIdx=i;misiEnd=Date.now()+m.sec*1000;document.getElementById('misiBanner').style.display='flex';document.getElementById('misiText').textContent=m.name;playJob();toast('🎯 MULA MISI: '+m.name);clearInterval(misiInt);misiInt=setInterval(()=>{let left=Math.max(0,misiEnd-Date.now());document.getElementById('misiTimer').textContent=fmtTime(left/1000);document.getElementById('misiBar').style.width=(left/(m.sec*1000)*100)+'%';if(left<=0){clearInterval(misiInt);busy=false;busyType='';document.getElementById('misiBanner').style.display='none';S.misiReady=i;playMoney();toast('✅ MISI SIAP! Tekan CLAIM!');save();}else render();},500);save();}
+function claimMisi(i){if(S.misiReady!==i)return;let m=missions[i];S.misiReady=-1;S.misiCount[i]=(S.misiCount[i]||0)+1;S.misiCooldown[i]=Date.now()+120000;S.xp+=m.xp;S.money+=m.rm;Object.keys(m.give).forEach(k=>S.materials[k]=(S.materials[k]||0)+m.give[k]);playMoney();toast('🎉 MISI CLAIM! +'+m.xp+' XP + '+fmt(m.rm));save();}
+function combineLegend(id){let L=legends.find(x=>x.id===id);if(S.items.includes(id)){toast('Dah ada Legend ni!');return;}let missing=[];Object.keys(L.need).forEach(k=>{if((S.materials[k]||0)<L.need[k])missing.push(matName(k)+' kurang '+(L.need[k]-S.materials[k]));});if(S.crystals[L.crystal]<L.crystalAmt)missing.push('Crystal kurang '+(L.crystalAmt-S.crystals[L.crystal]));if(missing.length){toast('❌ Tak cukup: '+missing.join(', '));return;}Object.keys(L.need).forEach(k=>S.materials[k]-=L.need[k]);S.crystals[L.crystal]-=L.crystalAmt;S.items.push(id);S.weaponLevels[id]=0;playMoney();toast('👑 LEGEND! '+L.name);save();}
+function craftCincin(){if(S.items.includes('CincinNaga')){toast('Dah ada Cincin Naga!');return;}if(S.crystals.red<1000||S.crystals.blue<1000){toast('❌ Perlu Merah x1000 + Biru x1000 • Awak Merah:'+S.crystals.red+' Biru:'+S.crystals.blue);return;}if(!confirm('Craft Cincin Emas Naga? Guna Merah x1000 + Biru x1000'))return;S.crystals.red-=1000;S.crystals.blue-=1000;S.items.push('CincinNaga');S.weaponLevels['CincinNaga']=0;playMoney();toast('💍 CINCIN EMAS NAGA DAH SIAP!');save();}
+function useItem(id){let w=weapons.find(x=>x.id===id),slot='';if(['PedangKayu','PedangBesi','PedangGanu','PedangApi','PedangLegend','PedangDuoDamascus','PedangUnguDamascus','PedangHijauDamascus','PedangRajaDamascus','PedangApiDamascus'].includes(id))slot='weapon';else if(['PerisaiKayu','PerisaiBesi'].includes(id))slot='shield';else if(['TopiJerami','TopiUnguDamascus'].includes(id))slot='helmet';else if(['ArmorKulit','ArmorLegend','BajuUnguDamascus'].includes(id))slot='armor';else if(id==='KasutUnguDamascus')slot='shoes';else if(['BegUnicorn','BegTentera'].includes(id))slot='bag';else if(id==='CincinNaga')slot='ring';if(!slot){toast(w.name);return;}if(!S.equipped[slot])S.equipped[slot]='';if(S.equipped[slot]===id){S.equipped[slot]='';toast('❌ Unequip '+w.name);}else{S.equipped[slot]=id;playMoney();toast('✅ Equip '+w.name+' +'+(S.weaponLevels[id]||0)+'!'+(setUngu()?' 👑 SET UNGU AKTIF! +300 ATK +300 DEF +1000 HP':''));}save();}
+function sellPrice(w){return Math.floor((w.price||0)/2);}
+function sellItem(id){let w=weapons.find(x=>x.id===id);if(!w||!S.items.includes(id))return;let p=sellPrice(w);if(p<=0){toast('Item ni harga asal RM 0, tak boleh jual');return;}if(!confirm('Jual '+w.name+' +'+(S.weaponLevels[id]||0)+'?\nDapat '+fmt(p)+' (50% harga asal)'))return;Object.keys(S.equipped).forEach(k=>{if(S.equipped[k]===id)S.equipped[k]='';});S.items=S.items.filter(x=>x!==id);delete S.weaponLevels[id];S.money+=p;playMoney();toast('💰 Jual '+w.name+'! +'+fmt(p));save();}
+let stackPrice={blue:200,green:200,red:200,potion:500,kayu:100,batu:100,kulit:200,timah:300,emas:1000};
+function sellStack(kind,key,all){let qty=0,name='';if(kind==='crystal'){qty=S.crystals[key]||0;name='Crystal '+(key==='blue'?'Biru':key==='green'?'Hijau':'Merah');}else if(kind==='potion'){qty=S.potions||0;name='Potion HP';}else{qty=S.materials[key]||0;name=matName(key);}if(qty<=0){toast(name+' habis!');return;}let n=all?qty:1;let p=Math.floor(stackPrice[key]/2)*n;if(all&&!confirm('Jual semua '+name+' x'+n+'?\nDapat '+fmt(p)))return;if(kind==='crystal')S.crystals[key]-=n;else if(kind==='potion')S.potions-=n;else S.materials[key]-=n;S.money+=p;playMoney();toast('💰 Jual '+name+' x'+n+'! +'+fmt(p));save();}
+function sellPanelHtml(){let h='<div class="cat-label">💰 JUAL BALIK - 50% HARGA ASAL</div><div id="sellBox" style="max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:4px;border:1px solid #1e4a66;border-radius:12px;background:rgba(2,6,14,.45)" onscroll="_savedSellScroll=this.scrollTop" ontouchmove="_savedSellScroll=this.scrollTop">';h+=S.items.length?S.items.map(id=>{let w=weapons.find(x=>x.id===id);if(!w)return '';let p=sellPrice(w);return `<div class="set-row" style="margin:8px"><div><b>${w.name} +${S.weaponLevels[id]||0}</b><br><span>Asal ${fmt(w.price)} • Jual ${fmt(p)}</span></div><button class="btn-small red" style="width:auto;padding:9px 14px;margin:0" ${p<=0?'disabled':''} onclick="sellItem('${id}')">JUAL</button></div>`;}).join(''):'<p style="font-size:12px;padding:10px">Belum ada barang nak jual.</p>';let stacks=[['crystal','blue','🔵 Crystal Biru',S.crystals.blue],['crystal','green','🟢 Crystal Hijau',S.crystals.green],['crystal','red','🔴 Crystal Merah',S.crystals.red],['potion','potion','🧪 Potion HP',S.potions||0],['material','kayu','🪵 Kayu',S.materials.kayu],['material','batu','🪨 Batu',S.materials.batu],['material','kulit','🐲 Kulit',S.materials.kulit],['material','timah','🥫 Timah',S.materials.timah],['material','emas','🥇 Emas',S.materials.emas]];h+=stacks.map(s=>`<div class="set-row" style="margin:8px"><div><b>${s[2]} x${s[3]}</b><br><span>Jual sebiji ${fmt(Math.floor(stackPrice[s[1]]/2))}</span></div><div style="display:flex;gap:6px"><button class="btn-small orange" style="width:auto;padding:9px 10px;margin:0" onclick="sellStack('${s[0]}','${s[1]}',false)">JUAL 1</button><button class="btn-small red" style="width:auto;padding:9px 10px;margin:0" onclick="sellStack('${s[0]}','${s[1]}',true)">SEMUA</button></div></div>`).join('');h+='</div><p style="font-size:11px;color:#9fc6d8;text-align:center;margin-top:5px">⬆️⬇️ Scroll dalam kotak ni untuk tengok semua</p>';return h;}
+function useCrystal(type){if(type==='blue'){if(S.crystals.blue<=0){toast('❌ Crystal Biru habis!');return;}if(!S.equipped.weapon){toast('⚔️ Equip pedang dulu!');return;}if(confirm('Guna 1 Crystal Biru untuk upgrade '+S.equipped.weapon+'?'))upgradeItem(S.equipped.weapon);}if(type==='green')toast('🟢 Crystal Hijau: untuk Armor Legend');if(type==='red')toast('🔴 Crystal Merah: untuk Pedang Legend');}
+function useMaterial(k){toast(matName(k)+' x'+S.materials[k]+' • Untuk Combine Legend');}
+function labelRare(r){if(r==='LEGEND')return '<span class="item-label label-legend">👑 LEGEND</span>';if(r==='RARE')return '<span class="item-label label-rare">💜 RARE</span>';return '<span class="item-label label-biasa">BIASA</span>';}
+function labelCat(c){if(c==='WEAPON')return '<span class="item-label label-weapon">⚔️ WEAPON</span>';if(c==='BAG')return '<span class="item-label label-bag">🎒 BAG</span>';if(c==='RING')return '<span class="item-label label-ring">💍 RING</span>';return '<span class="item-label label-armor">🛡️ ARMOR</span>';}
+function slotHtml(key,emptyIcon,slotLabel){let id=S.equipped[key];let label='<div class="slot-label">'+slotLabel+'</div>';if(!id)return `<div class="equip-slot-wrap"><div class="equip-slot" onclick="toast('Slot ${slotLabel} kosong, klik item kat Inventory untuk equip')">${emptyIcon}</div>${label}</div>`;let w=weapons.find(x=>x.id===id);return `<div class="equip-slot-wrap"><div class="equip-slot filled ${id.includes('Legend')||id==='CincinNaga'||id.includes('Beg')||id.includes('Damascus')?'legend':''}" onclick="useItem('${id}')" title="${w.name}"><span class="lvl">+${S.weaponLevels[id]||0}</span>${itemIcon(w,'item-img')}</div>${label}<div class="slot-label" style="color:#facc15">${w.name}</div></div>`;}
 function render(){
- let el=document.getElementById('list');el.innerHTML='';
- barang.forEach((b,i)=>{ el.innerHTML+=`<div class="card"><button class="deleteBtn" onclick="event.stopPropagation();deleteItem(${i})">🗑️</button><button class="editBtn" onclick="event.stopPropagation();editBarang(${i})">⚙️</button><div onclick="addCart(${i})"><img src="${b.img||'https://via.placeholder.com/150?text=PRINT'}"><b>${b.nama}</b>RM ${b.jual.toFixed(2)}</div></div>`; });
- let cb=document.getElementById('cartBody');cb.innerHTML='';let tot=0;
- cart.forEach((c,i)=>{let j=c.jual*c.qty;tot+=j;cb.innerHTML+=`<tr><td>${c.nama}</td><td><button class="qtyBtn no-print" onclick="ubahQty(${i},-1)">-</button> <b>${c.qty}</b> <button class="qtyBtn no-print" onclick="ubahQty(${i},1)">+</button></td><td>RM ${c.jual.toFixed(2)}</td><td>RM ${j.toFixed(2)}</td><td class="no-print"><button onclick="buang(${i})" style="background:#eee;padding:8px">X</button></td></tr>`;});
- document.getElementById('total').innerText=tot.toFixed(2); kira(); renderCompanyList(); renderReport(); syncBilHeader();
+// FIX SCROLL: baca scroll lama sebelum rebuild
+let _sb=document.getElementById('sellBox'); if(_sb) _savedSellScroll=_sb.scrollTop;
+_savedPageScroll=window.scrollY;
+let atk=totalAtk(),dMax=totalDefMax(),hMax=totalHpMax(),lvl=curLevel();
+document.getElementById('sMoney').textContent=fmt(S.money);document.getElementById('sCrystal').textContent=totalCrystals()+' 💎';document.getElementById('sEnergy').textContent=S.energy+'/'+totalEnergyMax();document.getElementById('sLevel').textContent='Lv '+lvl;document.getElementById('sAtk').textContent=atk;document.getElementById('topUser').textContent=S.user;
+document.getElementById('defLabel').textContent=Math.max(0,Math.floor(S.def))+'/'+dMax;document.getElementById('hpLabel').textContent=Math.max(0,Math.floor(S.hp))+'/'+hMax;document.getElementById('defBar').style.width=Math.max(0,Math.min(100,S.def/dMax*100))+'%';document.getElementById('hpBar').style.width=Math.max(0,Math.min(100,S.hp/hMax*100))+'%';
+if(document.getElementById('pointProg'))document.getElementById('pointProg').textContent='⭐ Point: '+S.statPoints+' • Tekan Untuk Agih Stat';
+document.getElementById('mechEnergy').textContent='Energy: '+S.energy+' / '+totalEnergyMax();
+if(document.getElementById('potionCount'))document.getElementById('potionCount').textContent='Ada: '+(S.potions||0)+' botol';
+let day=(S.dailyStreak%7)+1;document.getElementById('dailyText').textContent=canClaimDaily()?('Hari '+day+' • Claim sekarang!'):('✅ Dah Claim • Streak: '+S.dailyStreak);document.getElementById('dailyBtn').textContent=canClaimDaily()?'CLAIM 🎁':'✅ DAH CLAIM';document.getElementById('dailyBtn').disabled=!canClaimDaily();
+document.getElementById('homeAvatarImg').src=S.char==='female'?'https://i.imgur.com/RWoiCDr.png':'https://i.imgur.com/jDQw7MT.png';document.getElementById('homeName').textContent=S.user;document.getElementById('homeClass').textContent=myStatusName()+' • Level '+lvl+' • '+S.xp+' XP';
+if(document.getElementById('homeNextStatus'))document.getElementById('homeNextStatus').textContent=nextStatusText();
+document.getElementById('homeStats').innerHTML='⚔️ Attack: <b>'+atk+'</b> • 🛡️ DEF Max: <b>'+dMax+'</b><br>❤️ HP Max: <b>'+hMax+'</b> • ⚡ Energy Max: <b>'+totalEnergyMax()+'</b> • 🍀 Luck: <b>'+S.luck+'%</b><br>💰 '+fmt(S.money)+' • 🏆 Menang: <b>'+S.win+'</b> • 🧪 Potion: <b>'+(S.potions||0)+'</b>'+(setUngu()?'<br>👑 <b style="color:#e9d5ff">SET UNGU AKTIF! +300 ATK +300 DEF +1000 HP</b>':'');
+document.getElementById('crystalDetail').innerHTML='🔵 Biru: <b>'+S.crystals.blue+'</b> • 🟢 Hijau: <b>'+S.crystals.green+'</b> • 🔴 Merah: <b>'+S.crystals.red+'</b>';
+document.getElementById('matDetail').innerHTML='🪵 Kayu: <b>'+S.materials.kayu+'</b> • 🪨 Batu: <b>'+S.materials.batu+'</b> • 🐲 Kulit: <b>'+S.materials.kulit+'</b> • 🥫 Timah: <b>'+S.materials.timah+'</b> • 🥇 Emas: <b>'+S.materials.emas+'</b>';
+document.getElementById('profName').textContent=(S.char==='female'?'👧 ':'👦 ')+S.user+' | v1.9 ☁️';document.getElementById('profDetail').innerHTML='Duit: '+fmt(S.money)+'<br>⚔️ '+atk+' • 🛡️ '+Math.floor(S.def)+'/'+dMax+' • ❤️ '+Math.floor(S.hp)+'/'+hMax+'<br>'+myStatusName()+'<br>XP: '+S.xp+' • Level: '+lvl+' • 🧪 Potion: '+(S.potions||0);
+document.getElementById('kerjaList').innerHTML=jobs.map((j,i)=>`<div class="card1"><div class="card1-head"><div><h4>${j.emoji} ${j.name}</h4><p>⚡ -${j.energy} • +${fmt(j.rm)} • +${j.xp} XP</p></div><div class="timer-right" style="background:#a855f7;color:#fff">${fmtTime(j.time)}</div></div><button class="btn ${busy?'btn-dark':'btn-green'}" style="margin-top:10px" ${busy?'disabled':''} onclick="startJob(${i})">${busy?'🔒 TUNGGU...':'START KERJA'}</button></div>`).join('');
+document.getElementById('misiList').innerHTML=missions.map((m,i)=>{let locked=lvl<m.level,ready=S.misiReady===i,cd=misiCooldownLeft(i),done=S.misiCount[i]||0;return `<div class="card1" style="border-color:${ready?'#00ff88':'#facc15'}"><h4>${m.emoji} ${m.name} ${done?'• '+done+'x':''}</h4><p style="font-size:12px">Level ${m.level}+ • ${fmtTime(m.sec)} • ⚡-${m.energy}<br>🎁 ${m.rewardText}<br>${locked?'🔒 LOCK':ready?'✅ SIAP CLAIM!':cd>0?'⏳ Cooldown '+fmtTime(cd/1000):'Sedia'}</p><button class="btn ${ready?'btn-gold':'btn-purple'}" style="margin-top:10px" ${locked||cd>0||(busy&&!ready)?'disabled':''} onclick="${ready?'claimMisi('+i+')':'startMisi('+i+')'}">${ready?'✅ CLAIM':'START MISI 🎯'}</button></div>`}).join('');
+document.getElementById('dungeonList').innerHTML=dungeons.map((d,i)=>{let cd=dunCooldownLeft(i),run=busy&&busyType==='dun'&&curDunIdx===i;return `<div class="card1"><h4 onclick="openMonster(${i})" style="cursor:pointer;text-decoration:underline">${d.emoji} ${d.place}</h4><p style="font-size:12px">👹 ${d.monster} • ${fmtTime(d.sec)} • ⚡-${d.energy}<br>💰 ${fmt(d.win)} + ${d.xp} XP + Crystal + ${matName(d.mat)}<br>${cd>0?'⏳ Cooldown '+fmtTime(cd/1000):'✅ Sedia'}</p><div class="row2" style="margin-top:10px"><button class="btn btn-dark" onclick="openMonster(${i})">🔍 MONSTER</button><button class="btn btn-red" ${busy||cd>0?'disabled':''} onclick="startDungeon(${i})">${run?'👹 LAWAN...':'⚔️ MASUK'}</button></div></div>`}).join('');
+document.getElementById('craftList').innerHTML=`<div class="card1" style="border-color:#facc15"><div style="display:flex;gap:10px;align-items:center"><img src="https://i.imgur.com/ZbzsasS.png" style="width:56px;height:56px;object-fit:cover;border-radius:10px"><div><h4>💍 Cincin Emas Naga</h4><p style="font-size:12px">+150 ATK +150 DEF +100 HP • Upgrade +20 = 350 / 350 / 300<br>Perlu: 🔴 Merah ${S.crystals.red}/1000 • 🔵 Biru ${S.crystals.blue}/1000</p></div></div><button class="btn btn-gold" style="margin-top:10px" onclick="craftCincin()">${S.items.includes('CincinNaga')?'✅ DAH ADA':'💍 CRAFT SEKARANG'}</button></div>`;
+document.getElementById('legendList').innerHTML=legends.map(L=>{let owned=S.items.includes(L.id);return `<div class="card1" style="border-color:#facc15"><h4>${L.emoji} ${L.name} ${owned?'✅':''}</h4><p style="font-size:12px">${L.desc}<br>Perlu: ${Object.keys(L.need).map(k=>matName(k)+' '+S.materials[k]+'/'+L.need[k]).join(' • ')} • Crystal ${S.crystals[L.crystal]}/${L.crystalAmt}</p><button class="btn btn-gold" style="margin-top:10px" ${owned?'disabled':''} onclick="combineLegend('${L.id}')">${owned?'✅ DAH ADA':'👑 COMBINE'}</button></div>`}).join('');
+document.getElementById('upgradeList').innerHTML=weapons.filter(w=>S.items.includes(w.id)).map(w=>{let l=S.weaponLevels[w.id]||0;let max=w.maxUp||5;return `<div class="card1 ${l>=3?'glowing':''}"><div style="display:flex;gap:8px;align-items:center"><div class="emoji" style="margin:0">${itemIcon(w,'item-img-big')}</div><div><h4>${w.name} +${l}/${max}</h4><p style="font-size:12px">${w.desc}<br>${labelCat(w.cat)} ${labelRare(w.rare)}${w.maxUp?' • +10 / level':''}</p></div></div><button class="btn btn-purple" style="margin-top:10px" ${l>=max?'disabled':''} onclick="upgradeItem('${w.id}')">💎 UPGRADE +1 ${l>=max?'(MAX)':''}</button></div>`}).join('')||'<div class="card1">Belum ada barang.</div>';
+document.getElementById('shopGrid').innerHTML=weapons.filter(w=>!w.id.includes('Legend')&&w.id!=='CincinNaga').map(w=>{let owned=S.items.includes(w.id);return `<div class="card"><div class="emoji">${itemIcon(w,'item-img-big')}</div><h4>${w.name}</h4><div>${labelCat(w.cat)} ${labelRare(w.rare)}</div><div class="price">${owned?'✅ ADA':fmt(w.price)}</div><div class="desc">${w.desc}</div><button class="btn-small ${owned?'grey':'green'}" onclick="buyWeapon('${w.id}')">${owned?'DAH ADA':'BELI'}</button></div>`}).join('');
+let armorId=S.equipped.armor||'';let glowC=setUngu()?'rgba(168,85,247,1)':armorId==='ArmorLegend'?'rgba(250,204,21,.9)':armorId==='ArmorKulit'?'rgba(249,115,22,.85)':'rgba(168,85,247,.7)';let chibiSrc=S.char==='female'?'https://i.imgur.com/3SzKvWQ.png':'https://i.imgur.com/rliAMdc.png';
+document.getElementById('equipSlots').innerHTML=`<div class="equip-wrap"><div class="equip-top">${slotHtml('helmet','🎩','TOPI')}</div><div class="equip-mid"><div class="equip-col">${slotHtml('armor','🥋','ARMOR')}${slotHtml('shield','🛡️','PERISAI')}${slotHtml('bag','🎒','BEG')}</div><div class="equip-body-wrap"><img class="equip-chibi" src="${chibiSrc}" style="filter:drop-shadow(0 0 14px ${glowC})"></div><div class="equip-col">${slotHtml('weapon','⚔️','PEDANG')}${slotHtml('ring','💍','CINCIN')}<div class="equip-slot-wrap"><div class="equip-slot" onclick="toast('🔒 Slot Rantai - coming soon')">📿</div><div class="slot-label">RANTAI</div><div class="slot-label" style="color:#888">LOCK</div></div></div></div><div class="equip-bottom">${slotHtml('shoes','👟','KASUT')}</div></div><p style="text-align:center;font-size:12px;color:#e2e8f0">⚔️ ATK ${atk} • 🛡️ DEF ${dMax} • ❤️ HP ${hMax} • ⚡ Energy ${totalEnergyMax()}${setUngu()?'<br>👑 <b style="color:#e9d5ff">SET UNGU AKTIF! +300 ATK +300 DEF +1000 HP</b>':''}</p>`;
+let inv='<div class="cat-label">⚔️ BARANG - WEAPON / ARMOR / BAG / RING</div><div class="inv-grid">';
+inv+=S.items.length?S.items.map(id=>{let w=weapons.find(x=>x.id===id),eq=Object.values(S.equipped).includes(id);return `<div style="display:flex;flex-direction:column;align-items:center"><div class="inv-item ${id.includes('Legend')||id==='CincinNaga'||id.includes('Beg')||id.includes('Damascus')?'legend':''} ${eq?'equipped':''}" onclick="useItem('${id}')" title="${w?w.name:id}"><span class="lvl">+${S.weaponLevels[id]||0}</span>${eq?'<span class="use">USE</span>':''}<div class="icon">${w?itemIcon(w,'item-img'):''}</div></div><div class="inv-label">${w?w.name:id}</div></div>`;}).join(''):'<div class="inv-item"><div class="icon">📦</div></div>';
+inv+='</div><div class="cat-label">💎 CRYSTAL</div><div class="inv-grid">';
+inv+=`<div style="display:flex;flex-direction:column;align-items:center"><div class="inv-item" onclick="useCrystal('blue')"><div class="icon">🔵</div><span class="qty">x${S.crystals.blue}</span></div><div class="inv-label">Crystal Biru</div></div><div style="display:flex;flex-direction:column;align-items:center"><div class="inv-item" onclick="useCrystal('green')"><div class="icon">🟢</div><span class="qty">x${S.crystals.green}</span></div><div class="inv-label">Crystal Hijau</div></div><div style="display:flex;flex-direction:column;align-items:center"><div class="inv-item" onclick="useCrystal('red')"><div class="icon">🔴</div><span class="qty">x${S.crystals.red}</span></div><div class="inv-label">Crystal Merah</div></div></div>`;
+inv+='<div class="cat-label">🧪 POTION - KLIK UNTUK MINUM</div><div class="inv-grid">';
+inv+=`<div style="display:flex;flex-direction:column;align-items:center"><div class="inv-item" onclick="usePotion()"><div class="icon">🧪</div><span class="qty">x${S.potions||0}</span></div><div class="inv-label">Potion HP</div></div></div>`;
+inv+='<div class="cat-label">🧱 MATERIAL - UNTUK COMBINE LEGEND</div><div class="inv-grid">';
+inv+=`<div style="display:flex;flex-direction:column;align-items:center"><div class="inv-item" onclick="useMaterial('kayu')"><div class="icon">🪵</div><span class="qty">x${S.materials.kayu}</span></div><div class="inv-label">Kayu</div></div><div style="display:flex;flex-direction:column;align-items:center"><div class="inv-item" onclick="useMaterial('batu')"><div class="icon">🪨</div><span class="qty">x${S.materials.batu}</span></div><div class="inv-label">Batu</div></div><div style="display:flex;flex-direction:column;align-items:center"><div class="inv-item" onclick="useMaterial('kulit')"><div class="icon">🐲</div><span class="qty">x${S.materials.kulit}</span></div><div class="inv-label">Kulit</div></div><div style="display:flex;flex-direction:column;align-items:center"><div class="inv-item" onclick="useMaterial('timah')"><div class="icon">🥫</div><span class="qty">x${S.materials.timah}</span></div><div class="inv-label">Timah</div></div><div style="display:flex;flex-direction:column;align-items:center"><div class="inv-item" onclick="useMaterial('emas')"><div class="icon">🥇</div><span class="qty">x${S.materials.emas}</span></div><div class="inv-label">Emas</div></div></div>`;
+document.getElementById('inventoryBox').innerHTML=inv+sellPanelHtml();
+let statsDef=[{k:'attack',label:'⚔️ Attack',hint:'+2 per Point',cur:S.attack},{k:'hp',label:'❤️ HP Max',hint:'+10 per Point',cur:S.hpMax},{k:'energy',label:'⚡ Energy Max',hint:'+2 per Point',cur:S.energyMax},{k:'def',label:'🛡️ Defense Max',hint:'+10 per Point',cur:S.defMax},{k:'luck',label:'🍀 Luck',hint:'+1% per Point',cur:S.luck}];
+let box=document.getElementById('statInputs');
+if(!box.dataset.built){box.innerHTML=statsDef.map(s=>`<div class="stat-row"><div style="flex:1"><b>${s.label}</b><br><span>${s.hint} • <span id="stat_cur_${s.k}">${s.cur}</span></span></div><button class="btn-minus" onclick="chgStat('${s.k}',-1)">-</button><input type="number" class="stat-input" id="stat_${s.k}" value="0" min="0" oninput="syncStatDraft()"><button class="btn-plus" onclick="chgStat('${s.k}',1)">+</button></div>`).join('');box.dataset.built='1';}
+else statsDef.forEach(s=>{let c=document.getElementById('stat_cur_'+s.k);if(c)c.textContent=s.cur;});
+document.getElementById('statPoint').textContent=S.statPoints;updateStatTotal();
+// FIX SCROLL: pulangkan scroll kotak JUAL + page
+let _sb2=document.getElementById('sellBox'); if(_sb2 && _savedSellScroll>0){ _sb2.scrollTop=_savedSellScroll; }
+if(_savedPageScroll>0){ window.scrollTo(0,_savedPageScroll); }
 }
-function simpanBarang(){let nama=document.getElementById('nama').value;let jual=parseFloat(document.getElementById('jual').value);let kos=parseFloat(document.getElementById('kos').value||0);let idx=parseInt(document.getElementById('editIndex').value);let file=document.getElementById('gambar').files[0];if(!nama||!jual) return alert('Isi nama & harga jual');let buat=(img)=>{if(idx>=0) barang[idx]={nama,jual,kos,img:img||barang[idx].img};else barang.push({nama,jual,kos,img:img||''});save();render();document.getElementById('nama').value='';document.getElementById('jual').value='';document.getElementById('kos').value='';document.getElementById('editIndex').value='-1';alert('Siap!');};if(file){let r=new FileReader();r.onload=e=>buat(e.target.result);r.readAsDataURL(file);}else buat('');}
-function editBarang(i){let b=barang[i];document.getElementById('nama').value=b.nama;document.getElementById('jual').value=b.jual;document.getElementById('kos').value=b.kos;document.getElementById('editIndex').value=i;window.scrollTo(0,0);}
-function addCart(i){let ada=cart.findIndex(c=>c.nama===barang[i].nama);if(ada>=0) cart[ada].qty++;else cart.push({...barang[i],qty:1});render();}
-function ubahQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0) cart.splice(i,1);render();}
-function buang(i){cart.splice(i,1);render();}
-function kira(){let tot=parseFloat(document.getElementById('total').innerText);let bayar=parseFloat(document.getElementById('bayar').value||0);document.getElementById('baki').innerText=(bayar-tot).toFixed(2);}
-function clearBil(){cart=[];document.getElementById('bayar').value='';document.getElementById('companyNama').value='';document.getElementById('companyDetail').value='';document.getElementById('companyPreview').style.display='none';render();}
-function tutupJualan(){
- let tot=0; cart.forEach(c=>{tot+=c.jual*c.qty;});
- if(tot<=0) return alert('Bil kosong');
- sales.push({date:todayStr(), items:cart.map(c=>({nama:c.nama,jual:c.jual,qty:c.qty})), total:tot});
- saveSales(); alert('Simpan! Jualan hari ni dah RM '+sales.filter(s=>s.date==todayStr()).reduce((a,s)=>a+s.total,0).toFixed(2));
- clearBil(); renderReport();
-}
-function clearReport(){if(confirm('Reset SEMUA report? Jualan lama akan hilang.')){sales=[];saveSales();renderReport();}}
-function syncBilHeader(){
- let cn=document.getElementById('companyNama').value.trim();
- let cd=document.getElementById('companyDetail').value.trim();
- let nb=document.getElementById('noBilInput').value;
- if(cn){document.getElementById('companyPreview').style.display='block';document.getElementById('prevCompanyNama').innerText=cn;document.getElementById('prevCompanyDetail').innerText=cd;document.getElementById('prevNoBil').innerText='No Bil: '+nb+' | Tarikh: '+new Date().toLocaleDateString('ms-MY');}
- else{document.getElementById('companyPreview').style.display='none';}
- document.getElementById('namaKedaiPrint').innerText=document.getElementById('namaKedai').value||'KEDAI PRINTING SAYA';
- document.getElementById('telKedaiPrint').innerText='Tel: '+(document.getElementById('telKedai').value||'-')+' | '+nb;
-}
-async function saveAsImage(format){
- if(cart.length===0) return alert('Bil kosong - tambah barang dulu!');
- syncBilHeader();
- // sorok button qty / X dalam screenshot je
- let bill=document.getElementById('billArea');
- // clone trick: html2canvas akan ikut height sebenar bill - sikit = pendek, banyak = panjang
- let canvas=await html2canvas(bill,{scale:2,backgroundColor:'#ffffff',useCORS:true,ignoreElements:(el)=>el.classList&&el.classList.contains('no-print')});
- let link=document.createElement('a');
- let nb=document.getElementById('noBilInput').value||'BIL';
- if(format==='png'){link.href=canvas.toDataURL('image/png');link.download=nb+'.png';}
- else{link.href=canvas.toDataURL('image/jpeg',0.95);link.download=nb+'.jpg';}
- link.click();
- alert('Siap! Gambar bil dah download ('+format.toUpperCase()+') - saiz ikut '+cart.length+' jenis barang.');
-}
-function printBil(){syncBilHeader();if(document.getElementById('companyNama').value.trim())saveCompanyInput();document.getElementById('reportBox').style.display='none';window.print();}
+function syncStatDraft(){['attack','hp','energy','def','luck'].forEach(k=>{let e=document.getElementById('stat_'+k);if(e)statDraft[k]=parseInt(e.value||0)||0;});updateStatTotal();}
+function chgStat(k,d){syncStatDraft();statDraft[k]=Math.max(0,(statDraft[k]||0)+d);document.getElementById('stat_'+k).value=statDraft[k];updateStatTotal();}
+function updateStatTotal(){let t=0;['attack','hp','energy','def','luck'].forEach(k=>{let e=document.getElementById('stat_'+k);if(e)t+=parseInt(e.value||0)||0;});let a=document.getElementById('statTotal');if(a)a.textContent=t;let b=document.getElementById('statLeft');if(b){b.textContent=S.statPoints-t;b.style.color=S.statPoints-t<0?'#ff3b3b':'#00ff88';}}
+function resetStatInputs(){statDraft={attack:0,hp:0,energy:0,def:0,luck:0};['attack','hp','energy','def','luck'].forEach(k=>document.getElementById('stat_'+k).value=0);updateStatTotal();}
+function confirmStats(){syncStatDraft();let t=statDraft.attack+statDraft.hp+statDraft.energy+statDraft.def+statDraft.luck;if(t<=0||t>S.statPoints){toast('Point tak cukup / kosong!');return;}S.statPoints-=t;S.attack+=statDraft.attack*2;S.hpMax+=statDraft.hp*10;S.hp+=statDraft.hp*10;S.energyMax+=statDraft.energy*2;S.defMax+=statDraft.def*10;S.def+=statDraft.def*10;S.luck+=statDraft.luck;playMoney();toast('✅ STAT DIAGIH!');resetStatInputs();save();}
+function buyWeapon(id){let w=weapons.find(x=>x.id===id);if(S.items.includes(id)){toast('Dah ada! Klik kat Inventory untuk equip.');return;}if(S.money<w.price){toast('Duit tak cukup!');return;}S.money-=w.price;S.items.push(id);S.weaponLevels[id]=0;toast('Beli '+w.name+'!');save();}
+function upgradeItem(id){let w=weapons.find(x=>x.id===id);let l=S.weaponLevels[id]||0;let max=w.maxUp||5;if(l>=max){toast('MAX +'+max+'!');return;}if(S.crystals.blue<=0){toast('Takde Crystal Biru!');return;}S.crystals.blue--;S.weaponLevels[id]=l+1;playMoney();toast('💎 '+w.name+' +'+(l+1)+'!'+(w.maxUp?' +10 stat':''));save();}
+function buyEnergy(a,p){if(S.money<p){toast('Duit tak cukup!');return;}S.money-=p;S.energy=Math.min(totalEnergyMax(),S.energy+a);save();}
+function buyCrystal(t){if(S.money<200){toast('Duit tak cukup!');return;}S.money-=200;S.crystals[t]++;playMoney();save();}
+function buyPotion(){if(S.money<500){toast('Duit tak cukup! Potion RM 500');return;}S.money-=500;S.potions=(S.potions||0)+1;playMoney();toast('🧪 Beli Potion HP! Ada '+S.potions+' botol');save();}
+function usePotion(){if(!S.potions){toast('🧪 Potion habis! Beli kat Shop');return;}if(S.hp>=totalHpMax()){toast('❤️ HP dah penuh!');return;}S.potions--;let heal=Math.ceil(totalHpMax()*0.5);S.hp=Math.min(totalHpMax(),S.hp+heal);playRevive();toast('🧪 Minum Potion! HP +'+heal);save();}
+function startJob(i){if(busy)return;let j=jobs[i];if(S.energy<j.energy){toast('Energy tak cukup!');return;}S.energy-=j.energy;busy=true;busyType='job';jobEnd=Date.now()+j.time*1000;document.getElementById('jobBanner').style.display='flex';document.getElementById('jobText').textContent=j.name;document.getElementById('jobReward').textContent=fmt(j.rm);playJob();clearInterval(jobInterval);jobInterval=setInterval(()=>{let left=Math.max(0,jobEnd-Date.now());document.getElementById('jobTimer').textContent=fmtTime(left/1000);document.getElementById('jobBar').style.width=(left/(j.time*1000)*100)+'%';if(left<=0){clearInterval(jobInterval);S.money+=j.rm;S.xp+=j.xp;S.jobCount++;if(isEventActive()){resetEventIfNewDay();S.eventKerja.count++;if(window.pushWorkScore)window.pushWorkScore(eventDateStr(),S.eventKerja.count);}busy=false;busyType='';document.getElementById('jobBanner').style.display='none';playMoney();toast('🛠️ SIAP! +'+fmt(j.rm));if(S.jobCount%10===0)S.crystals.blue++;save();}else render();},500);save();}
+function openMonster(i){let d=dungeons[i];document.getElementById('monTitle').textContent='👹 '+d.monster;document.getElementById('monBody').innerHTML='⚔️ Attack: '+d.mAtk+'<br>🛡️ DEF: '+d.mDef+'<br>❤️ HP: '+d.mHp+'<br><br>Awak ⚔️ '+totalAtk()+' ❤️ '+Math.floor(S.hp)+'<br>🎁 '+fmt(d.win)+' + '+d.xp+' XP';document.getElementById('monsterModal').classList.add('open');document.getElementById('monEnterBtn').onclick=()=>{closeMonster();startDungeon(i);};}
+function closeMonster(){document.getElementById('monsterModal').classList.remove('open');}
+function startDungeon(i){if(busy)return;let d=dungeons[i];if(dunCooldownLeft(i)>0){toast('Cooldown!');return;}if(S.energy<d.energy||S.hp<=0){toast('Energy/HP tak cukup!');return;}S.energy-=d.energy;busy=true;busyType='dun';curDun=d;curDunIdx=i;reviveCount=0;dunEnd=Date.now()+d.sec*1000;monHp=monMaxHp=d.mHp;document.getElementById('dunBanner').style.display='flex';document.getElementById('dunText').textContent=d.monster;clearInterval(dunInt);dunInt=setInterval(()=>dunTick(d),1000);save();}
+function dunTick(d){let left=Math.max(0,dunEnd-Date.now());document.getElementById('dunTimerTop').textContent=fmtTime(left/1000);document.getElementById('dunBar').style.width=(left/(d.sec*1000)*100)+'%';monHp-=Math.max(2,totalAtk()-Math.floor(d.mDef/3));playHit();let dmg=Math.max(4,d.mAtk);if(S.def>0){let x=Math.min(S.def,dmg);S.def-=x;S.hp-=(dmg-x);}else S.hp-=dmg;document.getElementById('dunReward').textContent='Monster HP: '+Math.max(0,Math.floor(monHp))+'/'+monMaxHp;if(monHp<=0)return finishDungeon(true);if(S.hp<=0){S.hp=0;clearInterval(dunInt);return showRevive();}if(left<=0)return finishDungeon(false);render();}
+function showRevive(){playDead();let c=reviveCount===0?150:300;document.getElementById('reviveInfo').innerHTML='Revive '+(reviveCount+1)+'/2 • '+fmt(c)+' atau 1 Crystal Biru';document.getElementById('reviveModal').classList.add('open');}
+function doRevive(mode){let c=reviveCount===0?150:300;if(mode==='money'){if(S.money<c){toast('Duit tak cukup!');return;}S.money-=c;}else{if(S.crystals.blue<=0){toast('Takde crystal!');return;}S.crystals.blue--;}reviveCount++;S.hp=Math.floor(totalHpMax()*.5);S.def=Math.floor(totalDefMax()*.5);document.getElementById('reviveModal').classList.remove('open');playRevive();clearInterval(dunInt);dunInt=setInterval(()=>{if(S.hp<=0&&reviveCount>=2){clearInterval(dunInt);finishDungeon(false);return;}dunTick(curDun);},1000);save();}
+function giveUp(){document.getElementById('reviveModal').classList.remove('open');busy=false;busyType='';S.dunCooldown[curDunIdx]=Date.now()+120000;document.getElementById('dunBanner').style.display='none';S.hp=Math.max(1,totalHpMax()*.3);save();}
+function finishDungeon(win){clearInterval(dunInt);busy=false;busyType='';document.getElementById('dunBanner').style.display='none';let d=curDun;S.dunCooldown[curDunIdx]=Date.now()+120000;curDunIdx=-1;if(win){S.money+=d.win;S.xp+=d.xp;S.win++;S.dunCount++;S.crystals.blue+=20;S.crystals.green+=20;S.crystals.red+=20;S.materials.kayu+=20;S.materials.batu+=20;S.materials.kulit+=20;S.materials.timah+=20;S.materials.emas+=20;playMoney();toast('🏆 MENANG! +'+fmt(d.win)+' +20 SEMUA CRYSTAL +20 SEMUA MATERIAL!');}else{S.money=Math.max(0,S.money-Math.floor(d.win/4));S.hp=Math.max(1,totalHpMax()*.3);S.crystals[d.crystal]++;toast('😭 KALAH!');}setTimeout(()=>{S.def=totalDefMax();save();},2000);save();}
+function show(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('pg-'+p).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');window.scrollTo(0,0);if(p==='home')loadRanking();if(p==='event')updateEventUI();if(p!=='event')document.getElementById('hitBtn').style.display='none';}
+function login(){toast('Firebase loading...');}
+function guest(){S.user='Tetamu';document.getElementById('loginPage').style.display='none';showLoading();let el=document.getElementById('rankList');if(el)el.innerHTML='<p style="font-size:13px;color:#fde68a">🔒 Login akaun untuk tengok / masuk Ranking. Tetamu tak masuk.</p>';}
+function showLoading(){let lp=document.getElementById('loadingPage');lp.style.display='flex';let p=0;let iv=setInterval(()=>{p+=15;if(p>=100)p=100;document.getElementById('loadBar').style.width=p+'%';document.getElementById('loadPct').textContent=p+'%';if(p>=100){clearInterval(iv);setTimeout(()=>{lp.style.display='none';if(!S.char)document.getElementById('charPage').style.display='flex';else{document.getElementById('app').style.display='block';toast('Selamat datang, '+S.user+'!');loadRanking();}},300);}},180);}
+function pickChar(c){S.char=c;if(c==='male')S.attack+=2;else{S.defMax+=10;S.def+=10;}save();document.getElementById('charPage').style.display='none';document.getElementById('app').style.display='block';loadRanking();}
+function logout(){location.reload();}
+function resetGame(){if(confirm('Padam semua?')){localStorage.removeItem('ganuQuestV11');location.reload();}}
+window.addEventListener('resize',()=>{if(S.settings.mode==='auto')applyMode();});
+document.addEventListener('click',ensureAudio,{once:true});
+setInterval(()=>{if(document.getElementById('app').style.display==='block'&&S.energy<totalEnergyMax()){S.energy++;save();}},30000);
+setInterval(()=>{if(document.getElementById('app').style.display==='block'&&!busy){if(S.hp<totalHpMax())S.hp=Math.min(totalHpMax(),S.hp+2);if(S.def<totalDefMax())S.def=Math.min(totalDefMax(),S.def+5);save();}},5000);
+// FIX SCROLL: jangan render kalau tengah scroll kotak JUAL
+setInterval(()=>{
+if(busy) return;
+let sb=document.getElementById('sellBox');
+if(sb && (sb.matches(':hover') || document.activeElement===sb)) return;
+if(_savedSellScroll>0 && sb && Math.abs(sb.scrollTop-_savedSellScroll)>2) return;
 render();
+},1000);
+let statusList=[{name:'⚔️ Pahlawan Lelaki',level:1,bonus:0},{name:'🛡️ Panglima',level:50,bonus:10},{name:'👑 Panglima Utama',level:100,bonus:20},{name:'🐲 Hulubalang Diraja',level:150,bonus:40},{name:'🌊 Laksamana Agung',level:200,bonus:70},{name:'🔥 Maharaja Pahlawan',level:250,bonus:120},{name:'👑 Raja Pahlawan',level:300,bonus:180},{name:'⚡ Pendekar Agung',level:350,bonus:260},{name:'🌟 Lagenda Hidup',level:400,bonus:360},{name:'🐉 Dewa Pahlawan',level:500,bonus:500}];
+function myLevel(){return curLevel();}
+function statusIdx(){let idx=0;statusList.forEach(function(s,i){if(myLevel()>=s.level)idx=i;});return idx;}
+function myStatus(){return statusList[statusIdx()];}
+function myStatusName(){if(statusIdx()===0)return S.char==='female'?'⚔️ Pahlawan Perempuan':'⚔️ Pahlawan Lelaki';return myStatus().name;}
+function statusBonus(){return myStatus().bonus;}
+function nextStatusText(){let i=statusIdx();if(i>=statusList.length-1)return '👑 STATUS MAX DAH!';let n=statusList[i+1];return '⬆️ Lagi '+(n.level-myLevel())+' level ke '+n.name+' (Bonus +'+n.bonus+')';}
+function renderStatusList(){let box=document.getElementById('statusListBox');if(!box)return;let cur=statusIdx();box.innerHTML=statusList.map(function(s,i){let now=i===cur,lepas=i<cur;let nama=i===0?(S.char==='female'?'⚔️ Pahlawan Perempuan':'⚔️ Pahlawan Lelaki'):s.name;return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;margin-bottom:6px;border-radius:10px;border:1px solid '+(now?'#00ff88':'#1e4a66')+';background:'+(now?'rgba(0,255,136,.15)':'rgba(7,19,34,.55)')+';opacity:'+(lepas?'.55':'1')+'"><div style="font-size:13px;font-weight:900">'+nama+(now?' ✅':'')+(lepas?' ✔️':'')+(!now&&!lepas?' 🔒':'')+'</div><div style="font-size:11px;color:#facc15;font-weight:900;white-space:nowrap">Lv '+s.level+'+ • +'+s.bonus+'</div></div>';}).join('');}
+function renderStatus(){let i=statusIdx(),s=statusList[i];renderStatusList();if(S.statusIdx===undefined){S.statusIdx=i;}else if(i>S.statusIdx){S.statusIdx=i;setTimeout(function(){alert('🎉 STATUS NAIK!\nSekarang awak '+s.name+'\nBonus ATK/DEF/HP +'+s.bonus);},300);}}
+const _totalAtk=totalAtk;totalAtk=function(){return _totalAtk()+statusBonus();};
+const _totalDefMax=totalDefMax;totalDefMax=function(){return _totalDefMax()+statusBonus();};
+const _totalHpMax=totalHpMax;totalHpMax=function(){return _totalHpMax()+statusBonus();};
+const _renderStatus=render;render=function(){_renderStatus();renderStatus();};
+if(!S.eventNaga)S.eventNaga={date:'',hits:0,total:0,lastHit:0,hitsLog:[],claimed:false,lastEventDate:''};
+if(!S.eventKerja)S.eventKerja={date:'',count:0,claimed:false};
+let eventTopCache=[];
+function eventDateStr(d){d=d||new Date();let dd=new Date(d);if(dd.getHours()<4)dd.setDate(dd.getDate()-1);return dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0');}
+function isEventActive(d){d=d||new Date();let h=d.getHours();return h>=20||h<4;}
+function eventEndTime(){let now=new Date(),end=new Date(now);if(now.getHours()>=20){end.setDate(end.getDate()+1);}end.setHours(4,0,0,0);return end;}
+function eventTimeLeftStr(){let ms=eventEndTime()-new Date();let s=Math.max(0,Math.floor(ms/1000));let hh=String(Math.floor(s/3600)).padStart(2,'0'),mm=String(Math.floor((s%3600)/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');return hh+':'+mm+':'+ss;}
+function resetEventIfNewDay(){let ed=eventDateStr();if(!S.eventNaga)S.eventNaga={date:'',hits:0,total:0,lastHit:0,hitsLog:[],claimed:false,lastEventDate:''};if(!S.eventKerja)S.eventKerja={date:'',count:0,claimed:false};let changed=false;if(S.eventNaga.date!==ed){S.eventNaga={date:ed,hits:0,total:0,lastHit:0,hitsLog:[],claimed:false,lastEventDate:ed};changed=true;}if(S.eventKerja.date!==ed){S.eventKerja={date:ed,count:0,claimed:false};changed=true;}if(changed)save();}
+function openEventPage(){if(!isEventActive()){toast('🔒 Event tutup! Event 8PM - 4AM je.');return;}resetEventIfNewDay();document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('pg-event').classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0);document.getElementById('eventHudBtn').style.display='none';document.getElementById('hitBtn').style.display='block';updateEventUI();if(window.loadEventTop)window.loadEventTop(eventDateStr());if(window.loadWorkTop)window.loadWorkTop(eventDateStr());}
+function exitEvent(){document.getElementById('hitBtn').style.display='none';show('home',document.querySelectorAll('.tab')[0]);updateEventUI();}
+function hitNaga(){if(!isEventActive()){toast('🔒 Event dah habis!');return;}resetEventIfNewDay();let ev=S.eventNaga;if(ev.hits>=5){toast('❌ Dah habis 5 hit! Esok pulak.');return;}let cd=5*60*1000-(Date.now()-ev.lastHit);if(ev.hits>0&&cd>0){toast('⏳ Cooldown lagi '+fmtTime(cd/1000));return;}let atk=totalAtk();let dmg=Math.max(1,Math.round(atk*(0.8+Math.random()*0.4)));ev.hits++;ev.total+=dmg;ev.lastHit=Date.now();ev.hitsLog.push(dmg);playHit();let f=document.createElement('div');f.className='dmg-float';f.textContent='💥 -'+dmg.toLocaleString();document.body.appendChild(f);setTimeout(()=>f.remove(),1200);toast('💥 PUKUL! Damage '+dmg.toLocaleString()+'! Total '+ev.total.toLocaleString());if(window.pushEventScore)window.pushEventScore(eventDateStr(),ev.total,ev.hits);save();updateEventUI();}
+function updateEventUI(){let hud=document.getElementById('eventHudBtn');if(!hud)return;let inApp=document.getElementById('app').style.display==='block';let inEvent=document.getElementById('pg-event')&&document.getElementById('pg-event').classList.contains('active');hud.style.display=(inApp&&isEventActive()&&!inEvent)?'block':'none';let timer=document.getElementById('eventTimer');if(timer)timer.textContent=isEventActive()?'⏳ Tinggal '+eventTimeLeftStr()+' lagi':'🔒 Event tutup - Buka 8PM';let info=document.getElementById('eventMyInfo');if(info){resetEventIfNewDay();let ev=S.eventNaga;let cd=ev.hits>0?Math.max(0,5*60*1000-(Date.now()-ev.lastHit)):0;info.innerHTML='👤 <b>'+S.user+'</b> • ⚔️ ATK '+totalAtk()+'<br>👊 Hit: <b>'+ev.hits+'/5</b> • 💥 Total Damage: <b>'+ev.total.toLocaleString()+'</b><br>'+(ev.hits>=5?'✅ Habis 5 hit!':cd>0?'⏳ Cooldown: '+fmtTime(cd/1000):'✅ Boleh PUKUL sekarang!');}let hb=document.getElementById('hitBtn'),hbs=document.getElementById('hitBtnSub');if(hb&&inEvent){let ev=S.eventNaga;let cd=ev.hits>0?Math.max(0,5*60*1000-(Date.now()-ev.lastHit)):0;if(ev.hits>=5){hb.disabled=true;if(hbs)hbs.textContent='HABIS 5/5';}else if(cd>0){hb.disabled=true;if(hbs)hbs.textContent=fmtTime(cd/1000)+' lagi';}else{hb.disabled=false;if(hbs)hbs.textContent=(5-ev.hits)+' Tinggal';}}let top=document.getElementById('eventTopList');if(top){if(!eventTopCache.length){let me=S.eventNaga&&S.eventNaga.total>0?[{name:S.user,total:S.eventNaga.total,hits:S.eventNaga.hits,isMe:true}]:[];top.innerHTML=(me.length?me.map((p,i)=>`<div class="rank-row me"><div class="medal">${i+1}.</div><div class="rname"><b>${p.name} (Awak)</b><span>${p.hits}/5 hit</span></div><div class="rlvl"><b>${p.total.toLocaleString()}</b><span>Damage</span></div></div>`).join(''):'<p style="font-size:13px">Belum ada damage lagi. Jadi yang pertama pukul!</p>');}else{let medals=['🥇','🥈','🥉'];top.innerHTML=eventTopCache.slice(0,5).map((p,i)=>`<div class="rank-row ${p.isMe?'me':''}"><div class="medal">${medals[i]||(i+1)+'.'}</div><div class="rname"><b>${String(p.name||'Player')}${p.isMe?' (Awak)':''}</b><span>${p.hits||0}/5 hit • Total</span></div><div class="rlvl"><b>${(p.total||0).toLocaleString()}</b><span>Damage</span></div></div>`).join('');}}let wtop=document.getElementById('workTopList');if(wtop){let wlist=window.workTopCache||[];if(!wlist.length){let myCount=S.eventKerja?S.eventKerja.count:0;wtop.innerHTML=myCount>0?`<div class="rank-row me"><div class="medal">1.</div><div class="rname"><b>${S.user} (Awak)</b><span>Raja Kerja</span></div><div class="rlvl"><b>${myCount}</b><span>Kerja</span></div></div>`:'<p style="font-size:13px">Belum ada yang kerja lagi. Jadi Raja pertama!</p>';}else{let medals=['🥇','🥈','🥉'];wtop.innerHTML=wlist.slice(0,5).map((p,i)=>`<div class="rank-row ${p.isMe?'me':''}"><div class="medal">${medals[i]||(i+1)+'.'}</div><div class="rname"><b>${String(p.name||'Player').replace(/[<>&"]/g,'')}${p.isMe?' (Awak)':''}</b><span>Raja Kerja Ganu</span></div><div class="rlvl"><b>${p.count||0}</b><span>Kerja</span></div></div>`).join('');}}let winfo=document.getElementById('workMyInfo');if(winfo){resetEventIfNewDay();let wc=S.eventKerja?S.eventKerja.count:0;let wr=window.myWorkRank;winfo.innerHTML='👤 <b>'+S.user+'</b><br>🛠️ Kerja siap malam ni: <b>'+wc+'</b><br>'+(wr!==undefined&&wr>=0?'🏆 Ranking sekarang: <b>#'+(wr+1)+'</b>':'🏆 Siapkan 1 kerja untuk masuk ranking!')+(S.eventKerja&&S.eventKerja.claimed?'<br>✅ Hadiah dah claim':'');}let wcb=document.getElementById('workClaimBtn');if(wcb){let showWorkClaim=window.myWorkRank!==undefined&&window.myWorkRank>=0&&window.myWorkRank<3&&S.eventKerja&&!S.eventKerja.claimed&&S.eventKerja.count>0;wcb.style.display=showWorkClaim?'block':'none';}let cb=document.getElementById('eventClaimBtn');if(cb){let showClaim=false;if(window.myEventRank!==undefined&&window.myEventRank>=0&&window.myEventRank<3&&!S.eventNaga.claimed)showClaim=true;cb.style.display=showClaim?'block':'none';}}
+function claimEventReward(){let rank=window.myEventRank;if(rank===undefined||rank<0||rank>2){toast('❌ Awak tak dalam Top 3');return;}if(S.eventNaga.claimed){toast('Dah claim!');return;}let rewards=[{rm:50000,cry:100},{rm:30000,cry:50},{rm:15000,cry:30}];let r=rewards[rank];S.money+=r.rm;S.crystals.blue+=r.cry;S.eventNaga.claimed=true;playMoney();toast('🎁 TOP '+(rank+1)+'! +'+fmt(r.rm)+' + '+r.cry+' Crystal Biru!');save();updateEventUI();}
+function claimWorkReward(){let rank=window.myWorkRank;if(rank===undefined||rank<0||rank>2){toast('❌ Awak tak dalam Top 3');return;}if(!S.eventKerja||S.eventKerja.claimed){toast('Dah claim!');return;}let rewards=[{rm:30000,cry:50},{rm:20000,cry:30},{rm:10000,cry:15}];let r=rewards[rank];S.money+=r.rm;S.crystals.blue+=r.cry;S.eventKerja.claimed=true;playMoney();toast('👑 RAJA KERJA TOP '+(rank+1)+'! +'+fmt(r.rm)+' + '+r.cry+' Crystal Biru!');save();updateEventUI();}
+setInterval(updateEventUI,1000);
+applyMode();render();updateEventUI();
 </script>
-</body>
-</html>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getDatabase, ref, set, get, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+const app=initializeApp({apiKey:"AIzaSyAd5SKPtsK4ktFE82aHkoDVxybLUYoZWYo",authDomain:"ganuquest-ce90a.firebaseapp.com",databaseURL:"https://ganuquest-ce90a-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"ganuquest-ce90a",storageBucket:"ganuquest-ce90a.firebasestorage.app",messagingSenderId:"425778406993",appId:"1:425778406993:web:39b3b0099203fada007a70",measurementId:"G-X9PQRHM975"});
+const auth=getAuth(app),db=getDatabase(app);let uid=null,saveTimer=null;const saveAsal=window.save;
+function rankData(){return{name:S.user||'Player',char:S.char||'male',level:1+Math.floor((S.xp||0)/100),xp:S.xp||0,atk:(typeof totalAtk==='function'?totalAtk():S.attack||0),status:(typeof myStatusName==='function'?myStatusName():'')};}
+window.save=function(){saveAsal();if(!uid)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{set(ref(db,'players/'+uid),JSON.parse(JSON.stringify(S)));set(ref(db,'leaderboard/'+uid),rankData());},800);};
+window.loadRanking=async function(){const el=document.getElementById('rankList');if(!el)return;if(!uid){el.innerHTML='<p style="font-size:13px;color:#fde68a">🔒 Login akaun untuk tengok / masuk Ranking. Tetamu tak masuk.</p>';return;}el.innerHTML='<p style="font-size:13px;color:#e2e8f0">⏳ Loading ranking...</p>';try{await set(ref(db,'leaderboard/'+uid),rankData());const snap=await get(query(ref(db,'leaderboard'),orderByChild('xp'),limitToLast(10)));let list=[];snap.forEach(c=>{list.push({id:c.key,...c.val()});});list.sort((a,b)=>(b.xp||0)-(a.xp||0));if(!list.length){el.innerHTML='<p style="font-size:13px">Belum ada player dalam ranking.</p>';return;}const medals=['🥇','🥈','🥉'];el.innerHTML=list.map((p,i)=>{const safe=String(p.name||'Player').replace(/[<>&"]/g,'');const safeStatus=String(p.status||'').replace(/[<>&"]/g,'');const img=p.char==='female'?'https://i.imgur.com/RWoiCDr.png':'https://i.imgur.com/jDQw7MT.png';return `<div class="rank-row ${p.id===uid?'me':''}"><div class="medal">${medals[i]||(i+1)+'.'}</div><img src="${img}"><div class="rname"><b>${safe}${p.id===uid?' (Awak)':''}</b><span>${safeStatus||(p.char==='female'?'👧 Perempuan':'👦 Lelaki')} • ${p.xp||0} XP</span></div><div class="rlvl"><b>Lv ${p.level||1}</b><span>⚔️ ATK ${p.atk||0}</span></div></div>`;}).join('');}catch(e){console.log(e);el.innerHTML='<p style="font-size:13px;color:#fca5a5">❌ Ranking tak boleh load. Check Firebase Rules leaderboard.</p>';}};
+function freshPlayer(n){return{user:n,char:'',money:800,energy:90,energyMax:100,attack:10,hpMax:100,hp:100,defMax:100,def:100,luck:0,xp:0,win:0,statPoints:0,levelClaimed:1,potions:0,crystals:{blue:1,green:0,red:0},materials:{kayu:0,batu:0,kulit:0,timah:0,emas:0},items:[],equipped:{weapon:'',shield:'',helmet:'',armor:'',shoes:'',bag:'',ring:''},weaponLevels:{},jobCount:0,dunCount:0,misiCount:{},misiCooldown:{},dunCooldown:{},misiReady:-1,lastDaily:0,dailyStreak:0,settings:{mode:'auto',sound:true},eventNaga:{date:'',hits:0,total:0,lastHit:0,hitsLog:[],claimed:false,lastEventDate:''},eventKerja:{date:'',count:0,claimed:false}};}
+window.login=async function(){const nama=document.getElementById('uName').value.trim(),pw=document.getElementById('uPass').value;if(!nama)return toast('Isi nama dulu!');if(pw.length<6)return toast('Password 6 huruf ke atas!');const email=nama.toLowerCase().replace(/[^a-z0-9]/g,'')+'@ganuquest.local';toast('Tengah login Firebase...');try{let user;try{user=(await signInWithEmailAndPassword(auth,email,pw)).user;}catch(e){try{user=(await createUserWithEmailAndPassword(auth,email,pw)).user;}catch(e2){return toast('Password salah!');}}uid=user.uid;const snap=await get(ref(db,'players/'+uid));if(snap.exists()){S=Object.assign(freshPlayer(nama),snap.val());if(!S.items)S.items=[];if(!S.misiCount)S.misiCount={};if(!S.misiCooldown)S.misiCooldown={};if(!S.dunCooldown)S.dunCooldown={};if(!S.weaponLevels)S.weaponLevels={};if(S.potions===undefined)S.potions=0;if(!S.equipped)S.equipped={weapon:'',shield:'',helmet:'',armor:'',shoes:'',bag:'',ring:''};if(!S.equipped.bag)S.equipped.bag='';if(!S.equipped.ring)S.equipped.ring='';if(!S.equipped.shoes)S.equipped.shoes='';if(!S.equipped.helmet)S.equipped.helmet='';if(!S.equipped.armor)S.equipped.armor='';if(!S.eventNaga)S.eventNaga={date:'',hits:0,total:0,lastHit:0,hitsLog:[],claimed:false,lastEventDate:''};if(!S.eventKerja)S.eventKerja={date:'',count:0,claimed:false};S.user=nama;}else{S=freshPlayer(nama);await set(ref(db,'players/'+uid),S);}localStorage.setItem('ganuQuestV11',JSON.stringify(S));document.getElementById('loginPage').style.display='none';render();showLoading();setTimeout(()=>loadRanking(),1500);}catch(e){toast('Login gagal');console.log(e);}};
+window.logout=async function(){uid=null;try{await signOut(auth);}catch(e){}location.reload();};
+window.pushEventScore=async function(dateStr,total,hits){if(!uid)return;try{await set(ref(db,'eventNaga/'+dateStr+'/'+uid),{name:S.user||'Player',char:S.char||'male',total:total,hits:hits,at:Date.now()});}catch(e){console.log(e);}};
+window.loadEventTop=async function(dateStr){if(!uid)return;try{const snap=await get(query(ref(db,'eventNaga/'+dateStr),orderByChild('total'),limitToLast(5)));let list=[];snap.forEach(c=>{list.push({id:c.key,...c.val()});});list.sort((a,b)=>(b.total||0)-(a.total||0));eventTopCache=list.map(p=>({...p,isMe:p.id===uid}));window.myEventRank=list.findIndex(p=>p.id===uid);if(typeof updateEventUI==='function')updateEventUI();}catch(e){console.log(e);}};
+window.pushWorkScore=async function(dateStr,count){if(!uid)return;try{await set(ref(db,'eventKerja/'+dateStr+'/'+uid),{name:S.user||'Player',char:S.char||'male',count:count,at:Date.now()});}catch(e){console.log(e);}};
+window.loadWorkTop=async function(dateStr){if(!uid)return;try{const snap=await get(query(ref(db,'eventKerja/'+dateStr),orderByChild('count'),limitToLast(5)));let list=[];snap.forEach(c=>{list.push({id:c.key,...c.val()});});list.sort((a,b)=>(b.count||0)-(a.count||0));window.workTopCache=list.map(p=>({...p,isMe:p.id===uid}));window.myWorkRank=list.findIndex(p=>p.id===uid);if(typeof updateEventUI==='function')updateEventUI();}catch(e){console.log(e);}};
+</script>
+</body></html>
